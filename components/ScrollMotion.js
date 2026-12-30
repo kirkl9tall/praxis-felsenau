@@ -16,7 +16,7 @@ const DEALT = '.service';
 const TEXT = [
   '.sectionHead', '.aboutText', '.teamText', '.tileText', '.news > ul > li',
   '.faqGrid > details', '.contactText', '.mapWrap', '.partnerCard', '.block > h2', '.prose > section',
-  '.linkList > li', '.doctorLinks p', '.rail', '.booking > div:first-child', '.prpSectionHeader', '.prpFilterBar', '.prpCard',
+  '.linkList > li', '.doctorLinks p', '.groupTeamHead', '.groupTeamList > li', '.rail', '.booking > div:first-child', '.prpSectionHeader', '.prpFilterBar', '.prpCard',
   '.footerCall', '.footerLead', '.footerLinks',
 ].join(', ');
 const EASE = 'cubic-bezier(.2, .9, .25, 1)';

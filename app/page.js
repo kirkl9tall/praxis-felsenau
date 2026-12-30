@@ -15,6 +15,7 @@ import LongevityIsland from '@/components/LongevityIsland';
 import FaqGrid from '@/components/FaqGrid';
 import ContactGrid from '@/components/ContactGrid';
 import ContactActions from '@/components/ContactActions';
+import GroupTeam from '@/components/GroupTeam';
 
 export const metadata = pageMeta({
   title: `${SITE.name} | Ihre Hausarztpraxis in Wald ZH`,
@@ -101,6 +102,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <GroupTeam Heading="h3" />
         </div>
       </section>
 

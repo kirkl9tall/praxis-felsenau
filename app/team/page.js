@@ -7,6 +7,7 @@ import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
 import PageHead from '@/components/PageHead';
 import BookingBox from '@/components/BookingBox';
+import GroupTeam from '@/components/GroupTeam';
 
 export const metadata = pageMeta({
   title: `Team & Ärzte | ${SITE.name}, Wald ZH`,
@@ -38,6 +39,7 @@ export default function TeamPage() {
             {TEAM_UNCONFIRMED.map((d) => <li key={d.slug}><Link href={`/aerzte/${d.slug}`}>{d.name}</Link></li>)}
           </ul>
         </section>
+        <GroupTeam />
         <BookingBox />
       </div>
     </main>
