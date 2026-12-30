@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { SITE, NAV_LINKS, MORE_LINKS, FOOTER_PARTNERS } from '@/data/siteData';
 import { SERVICE_PAGES } from '@/data/services';
@@ -9,23 +8,25 @@ import WeekFern from '@/components/WeekFern';
 
 const newTab = { target: '_blank', rel: 'noopener noreferrer' };
 
-/* The large fern of the logo lies over the edge between page and footer. Below it: the number to
-   call, the week, then the links */
+/* A gold card with the number to call lies over the edge between page and footer. Below it: the week,
+   then the links */
 export default function SiteFooter() {
   return (
     <footer className="footer">
-      <div className="footerFern" aria-hidden="true"><Image src="/images/farn.svg" alt="" width={758} height={329} unoptimized loading="lazy" /></div>
       <div className="wrap">
-        <div className="footerTop">
+        <div className="footerCall">
           <div>
-            <p className="footerLead">{`Ihre Hausarztpraxis an der ${SITE.addressStreet} in Wald ZH. Offen Montag, Mittwoch, Donnerstag und Freitag. Sprechstunde nur mit Termin.`}</p>
             <a href={`tel:${SITE.phoneTel}`} className="footerPhone">{SITE.phone}</a>
             <p className="footerContact">
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               <a href={SITE.mapsLink} {...newTab}>{SITE.address}</a>
             </p>
-            <a href={SITE.bookingUrl} {...newTab} className="btn btnBook">Termin buchen</a>
           </div>
+          <a href={SITE.bookingUrl} {...newTab} className="btn btnDark">Termin buchen</a>
+        </div>
+
+        <div className="footerTop">
+          <p className="footerLead">{`Ihre Hausarztpraxis an der ${SITE.addressStreet} in Wald ZH. Offen Montag, Mittwoch, Donnerstag und Freitag. Sprechstunde nur mit Termin.`}</p>
           <WeekFern />
         </div>
 

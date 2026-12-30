@@ -23,7 +23,7 @@ export default function TeamPage() {
         <ul className="teamList" role="list">
           {TEAM.map((d) => (
             <li key={d.slug}>
-              <div className="leaf leafUp teamPhoto"><Image src={d.photo} alt={d.name} fill priority sizes="(max-width: 760px) 92vw, 400px" /></div>
+              <div className="teamPhoto"><Image src={d.photo} alt={d.name} fill priority sizes="(max-width: 760px) 92vw, 400px" /></div>
               <div>
                 <h2><Link href={`/aerzte/${d.slug}`}>{d.name}</Link></h2>
                 <p className="teamRole">{d.role}</p>

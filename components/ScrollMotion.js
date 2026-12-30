@@ -2,26 +2,27 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-/* The page grows like a fern: stems draw themselves from their root, leaves unfold from the point
-   where they sit on the stem, and texts follow with a short rise. Everything is visible without this
-   script: it only hides what is still below the screen, and it does nothing for visitors who asked
-   for less motion. The Longevity section is moved from here; its own files stay untouched. */
+/* Calm movements, once each: lines draw themselves, photos open from top to bottom, tiles and texts
+   rise into place. Only the leaves of the week and of the waiting room unfold from their stem.
+   Everything is visible without this script: it only hides what is still below the screen, and it
+   does nothing for visitors who asked for less motion. The Longevity section is moved from here; its
+   own files stay untouched. */
 const STEM = '.stem';
-const LEAF = 'main .leaf, .weekFern i, .headPhoto > i';
+const LEAF = '.aboutPhoto .leaf, .weekFern i';
+const PHOTO = '.tilePhoto, .teamPhoto, .doctorPhoto';
 const TEXT = [
-  '.sectionHead', '.aboutText', '.sprigText', '.frondTitle', '.frondDetails > *', '.teamText', '.tileText', '.news > ul > li',
-  '.faqGrid > details', '.contactText', '.contactMap', '.partner .wrap', '.block > h2', '.prose > section',
+  '.sectionHead', '.aboutText', '.groupTitle', '.service', '.serviceDetails', '.teamText', '.tileText', '.news > ul > li',
+  '.faqGrid > details', '.contactText', '.mapWrap', '.partner .wrap', '.block > h2', '.prose > section',
   '.linkList > li', '.doctorLinks p', '.rail', '.booking > div:first-child', '.prpSectionHeader', '.prpFilterBar', '.prpCard',
-  '.footerTop > div:first-child', '.footerLinks',
+  '.footerCall', '.footerLead', '.footerLinks',
 ].join(', ');
 const EASE = 'cubic-bezier(.2, .9, .25, 1)';
 
 const FRAMES = {
   stem: { from: { clipPath: 'inset(-20px 100% -20px 0)' }, to: { clipPath: 'inset(-20px 0 -20px 0)' }, duration: 1400 },
-  stemUpright: { from: { clipPath: 'inset(0 -20px 100% -20px)' }, to: { clipPath: 'inset(0 -20px 0 -20px)' }, duration: 1600 },
   leaf: { from: { opacity: 0, transform: 'rotate(-38deg) scale(.25)' }, to: { opacity: 1, transform: 'none' }, duration: 1100 },
-  leafDown: { from: { opacity: 0, transform: 'rotate(38deg) scale(.25)' }, to: { opacity: 1, transform: 'none' }, duration: 1100 },
-  text: { from: { opacity: 0, transform: 'translateY(26px)' }, to: { opacity: 1, transform: 'none' }, duration: 800 },
+  photo: { from: { clipPath: 'inset(0 0 100% 0 round 18px)' }, to: { clipPath: 'inset(0 0 0 0 round 18px)' }, duration: 1000 },
+  text: { from: { opacity: 0, transform: 'translateY(32px)' }, to: { opacity: 1, transform: 'none' }, duration: 800 },
 };
 
 export default function ScrollMotion() {
@@ -44,13 +45,14 @@ export default function ScrollMotion() {
     const watch = (selector, kind) => document.querySelectorAll(selector).forEach((el) => {
       const box = el.getBoundingClientRect();
       if (box.top < window.innerHeight || !box.width) return;
-      waiting.set(el, kind(el, box));
+      waiting.set(el, kind);
       el.dataset.waiting = '';
       observer.observe(el);
     });
-    watch(STEM, (_, box) => (box.height > box.width ? 'stemUpright' : 'stem'));
-    watch(LEAF, (el) => (el.classList.contains('leafDown') ? 'leafDown' : 'leaf'));
-    watch(TEXT, () => 'text');
+    watch(STEM, 'stem');
+    watch(LEAF, 'leaf');
+    watch(PHOTO, 'photo');
+    watch(TEXT, 'text');
 
     return () => {
       observer.disconnect();

@@ -1,6 +1,7 @@
 /* Praxis Felsenau: colours, type and the basics of every page.
-   Everything comes from the fern of the logo: its slate lettering, its gold-to-orange leaves, and the
-   shape of one leaf, which is a box with two round and two pointed corners.
+   The colours come from the logo: slate lettering, a fern from gold to orange. Its leaves appear in
+   three places only: the hero, the photo of the waiting room and the week. Everything else is calm:
+   white tiles, even round corners, and the gold line as the one sign that repeats.
    Slate and mist build the page. Gold means one thing in a button: an appointment. */
 
 :root {
@@ -20,8 +21,9 @@
   /* One leaf. "Up" sits on its stem at the bottom left, "down" at the top left */
   --leaf-up: 70% 0 70% 0;
   --leaf-down: 0 70% 0 70%;
-  /* The same corners for boxes with text */
-  --corner: clamp(30px, 4vw, 64px) 0;
+  /* Everything that is not a leaf: boxes and photos, then buttons and small parts */
+  --corner: clamp(18px, 1.7vw, 26px);
+  --corner-s: 12px;
 
   /* Used by the section "Regenerative Medizin & Longevity" and its window */
   --navy: #1c2b36;

@@ -6,7 +6,7 @@ import { CLINIC, breadcrumb } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
 import PageHead from '@/components/PageHead';
-import ServiceFronds from '@/components/ServiceFronds';
+import ServiceTiles from '@/components/ServiceTiles';
 import BookingBox from '@/components/BookingBox';
 
 export const metadata = pageMeta({
@@ -57,7 +57,7 @@ export default function LeistungenPage() {
       <JsonLd data={breadcrumb(['Leistungen', '/leistungen'])} />
       <PageHead back={['Startseite', '/']} title="Leistungen in Wald ZH" text={SERVICES_INTRO} />
       <div className="wrap page">
-        <ServiceFronds level={2} details={details} />
+        <ServiceTiles level={2} details={details} />
         <section className="longevityStrip">
           <h2>Regenerative Medizin &amp; Longevity</h2>
           <ul role="list">

@@ -15,8 +15,8 @@ export default function PageHead({ back, title, text, photo, portrait = false, c
         </div>
         {photo && (
           <div className={portrait ? 'headPhoto headPortrait' : 'headPhoto'}>
-            <i aria-hidden="true" /><i aria-hidden="true" />
-            <div className="leaf leafUp"><Image src={photo.src} alt={photo.alt} fill priority sizes={portrait ? '(max-width: 900px) 300px, 460px' : '(max-width: 900px) 92vw, 620px'} /></div>
+            <div><Image src={photo.src} alt={photo.alt} fill priority sizes={portrait ? '(max-width: 900px) 300px, 460px' : '(max-width: 900px) 92vw, 620px'} /></div>
+            <i className="stem" aria-hidden="true" />
           </div>
         )}
       </div>

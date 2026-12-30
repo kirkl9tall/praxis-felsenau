@@ -9,7 +9,7 @@ import { CLINIC_FULL, CLINIC_ID } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
 import HeroSection from '@/components/HeroSection';
-import ServiceFronds from '@/components/ServiceFronds';
+import ServiceTiles from '@/components/ServiceTiles';
 import ArticleTile from '@/components/ArticleTile';
 import LongevityIsland from '@/components/LongevityIsland';
 import FaqGrid from '@/components/FaqGrid';
@@ -76,7 +76,7 @@ export default function HomePage() {
             <h2 id="services-title">Unsere Leistungen</h2>
             <p>{SERVICES_INTRO}</p>
           </div>
-          <ServiceFronds />
+          <ServiceTiles />
           <Link href="/leistungen" className="btn btnOutline">Alle Leistungen im Detail</Link>
         </div>
       </section>
@@ -92,7 +92,7 @@ export default function HomePage() {
           <ul className="teamPair" role="list">
             {TEAM.map((d) => (
               <li key={d.slug}>
-                <div className="leaf leafUp teamPhoto"><Image src={d.photo} alt={d.name} fill loading="lazy" sizes="(max-width: 1000px) 50vw, 400px" /></div>
+                <div className="teamPhoto"><Image src={d.photo} alt={d.name} fill loading="lazy" sizes="(max-width: 1000px) 50vw, 400px" /></div>
                 <div className="teamText">
                   <h3><Link href={`/aerzte/${d.slug}`}>{d.name}</Link></h3>
                   <p>{d.role}</p>
