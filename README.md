@@ -1,105 +1,35 @@
-# Hausarztpraxis Duebendorf – Next.js Website
+# Praxis Felsenau, Wald ZH
 
-Moderner Webauftritt für die Hausarztpraxis Duebendorf.
-
-## Quick Start
+Website of the practice: https://praxis-felsenau.ch. Next.js 15 (App Router), React 18, plain CSS.
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run development server
-npm run dev
-
-# 3. Open in browser
-# → http://localhost:3000
+npm ci
+npm run dev     # http://localhost:3000
+npm run build && npm start
+npm run lint
 ```
 
-## Production Build
+## Where to change what
 
-```bash
-npm run build
-npm start
-```
+| What | File |
+|---|---|
+| Name, phone, address, opening hours, menu, partners | `data/siteData.js` (the name is one constant, `NAME`) |
+| Services: groups, card texts, links | `data/services.js` |
+| Text, title, meta and questions of a service page | `data/serviceTexts.js` |
+| Questions of the homepage (also the FAQPage schema) | `data/homeFaq.js` |
+| Doctors, and the two names that are not confirmed yet | `data/team.js` |
+| Ratgeber: articles and news | `data/articles.js` |
+| Old addresses and redirects | `next.config.js`, addresses that are gone: `middleware.js` |
+| Colours, type | `styles/globals.css` |
 
-## Project Structure
+`components/PrpLongevitySection.js`, `components/NaturmedizinModal.js` and `data/unchangedTexts.js` hold texts the
+practice does not want changed. Only their colours are adapted, at the end of `styles/sections.css`.
 
-```
-hausarztpraxis/
-├── app/
-│   ├── layout.js          # Root layout + metadata/SEO
-│   ├── page.js            # Homepage (all sections)
-│   ├── datenschutz/       # Datenschutzerklärung
-│   └── impressum/         # Impressum
-├── components/
-│   ├── FadeIn.js          # Scroll animation wrapper
-│   ├── Icons.js           # All SVG icon components
-│   ├── MedicalHero.js     # Hero radial tree component
-│   └── ServiceModal.js    # Leistungen detail popup
-├── data/
-│   └── siteData.js        # All site content, services, team
-├── public/
-│   └── images/            # Local images
-├── styles/
-│   ├── globals.css        # CSS variables, fonts, animations
-│   └── components.css     # All component styles
-├── next.config.js         # Next.js config
-├── package.json
-└── README.md
-```
+## Rules
 
-## Customization
-
-### Content
-Edit `data/siteData.js` to change:
-- Contact info (phone, email, address, hours)
-- Services list (title, description, images)
-- Team members
-- Navigation links
-- Footer partners
-- Naturmedizin & Longevity treatments
-
-### Styles
-Edit `styles/` files:
-- `globals.css` — CSS variables (colors, fonts)
-- `components.css` — Component-specific styles
-
-### Images
-Local images are stored in `public/images/`.
-- Service images: `public/images/services/`
-- Team photos: `public/images/team/`
-- Praxis photos: `public/images/praxis/`
-
-## Deployment (IONOS/Plesk)
-
-```bash
-# Build
-npm run build
-
-# Upload .next/, public/, package.json, next.config.js
-# On server:
-npm install --production
-pm2 start npm --name "hausarztpraxis-duebendorf" -- start
-```
-
-### Nginx Reverse Proxy (Plesk)
-```nginx
-location / {
-    proxy_pass http://127.0.0.1:3000;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection 'upgrade';
-    proxy_set_header Host $host;
-    proxy_cache_bypass $http_upgrade;
-}
-```
-
-## Tech Stack
-- **Next.js 14** (App Router)
-- **React 18**
-- **DM Serif Display** + **Inter** fonts
-- **Pure CSS** (no Tailwind, no UI library)
-- **Swiss Clinical Blue palette** (#15366C / #3CA1DE)
+- Swiss spelling: "ss", never the German sharp s.
+- No fact without a source from the practice. The practice works by appointment only.
+- A service or doctor has one address. If it changes, add a permanent redirect in `next.config.js`.
 
 ---
-Designed by **Jerumed Nexus GmbH**
+Designed by Jerumed Nexus GmbH
