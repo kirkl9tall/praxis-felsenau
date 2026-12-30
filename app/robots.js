@@ -1,5 +1,5 @@
 /**
- * Robots.txt Generator – Hausarztpraxis Felsenau Wald ZH
+ * Robots.txt Generator – Praxis Felsenau, Wald ZH
  * 
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots
  */
