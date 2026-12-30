@@ -126,15 +126,23 @@
 .longevityStrip ul { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 
 /* ── Team ── */
-.team { padding-block: var(--space); }
+/* The one dark band of the page: it sets the doctors apart from the white parts above and below */
+.team { position: relative; overflow: hidden; padding-block: var(--space); background: radial-gradient(90% 130% at 100% 0, #38505f, transparent 62%), var(--ink); color: #dde6ec; }
+.team::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--fern); }
+.team :is(h2, h3, .textLink) { color: #fff; }
+.team :focus-visible { outline-color: var(--gold); }
 .team .sectionHead, .homeBlog .sectionHead { grid-template-columns: 1fr auto; align-items: end; }
-.teamPair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 96px); }
-.teamPair li { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(18px, 2vw, 36px); align-items: end; }
+.teamPair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.teamPair li { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(18px, 2vw, 36px); align-items: end; padding: 12px; border: 1px solid #435a69; border-radius: calc(var(--corner) + 8px); background: rgba(255, 255, 255, .06); transition: border-color .3s, background-color .3s; }
+.teamPair li:hover { border-color: var(--gold); background: rgba(255, 255, 255, .08); }
+.teamPair .teamPhoto img { transition: transform .8s var(--ease); }
+.teamPair li:hover .teamPhoto img { transform: scale(1.04); }
 .teamPhoto { position: relative; overflow: hidden; aspect-ratio: 1 / 1.08; border-radius: var(--corner); background: var(--mist-deep); }
 .teamPhoto img { object-fit: cover; object-position: 50% 12%; }
-.teamText { padding-bottom: 8px; }
+.teamText { padding: 0 12px 14px 0; }
+.teamText h3::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 16px; border-radius: 4px; background: var(--fern); }
 .teamText h3 { font-size: clamp(1.25rem, 1rem + .8vw, 1.65rem); margin-bottom: 8px; }
-.teamText p + p { color: var(--text-light); }
+.teamText p + p { color: #d0dae1; }
 .teamPair a::after { content: ""; position: absolute; inset: 0; }
 .teamPair li:hover a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
@@ -146,7 +154,7 @@
 @media (min-width: 760px) { .teamList li { grid-template-columns: minmax(260px, 400px) 1fr; align-items: center; } }
 
 /* ── Ratgeber ── */
-.homeBlog { padding-bottom: var(--space); }
+.homeBlog { padding-block: var(--space); }
 .tiles { display: grid; gap: 48px clamp(20px, 2.6vw, 44px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .homeBlog .tiles, .related .tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .tile { position: relative; }
@@ -293,8 +301,8 @@
   .frondHero { width: 100%; max-width: 660px; margin-inline: auto; }
   .faq .wrap > h2 { position: static; }
   .faq .actions { grid-column: 1; }
-  .teamPair { grid-template-columns: minmax(0, 1fr); }
-  .teamPair li { max-width: 620px; }
+  .teamPair li { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
+  .teamPair .teamText { padding: 0 12px 14px; }
 }
 
 /* Smaller screens: name of the group on top, small cards below it */
@@ -328,7 +336,11 @@
   .heroText > p { margin: 16px 0 22px; font-size: 1.0625rem; }
   .hero .weekFern { margin-top: 26px; }
   .team .sectionHead, .homeBlog .sectionHead { grid-template-columns: 1fr; }
-  .teamPair li { align-items: center; }
+  .teamPair { grid-template-columns: minmax(0, 1fr); }
+  .teamPair li { grid-template-columns: 122px minmax(0, 1fr); align-items: center; }
+  .teamPair .teamPhoto { aspect-ratio: 1 / 1.3; }
+  .teamPair .teamText { padding: 4px 6px 4px 0; }
+  .teamText h3::before { width: 32px; margin-bottom: 10px; }
   .tiles { gap: 0; }
   .tiles .tile { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; padding-block: 16px; }
   .tiles .tile + .tile { border-top: 1px solid var(--line); }
