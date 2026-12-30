@@ -19,8 +19,6 @@
 .btnBook:hover, .btnPrimary:hover { background: var(--ink); border-color: var(--ink); color: var(--gold); }
 .btnOutline { border-color: var(--ink); color: var(--ink); }
 .btnOutline:hover { background: var(--ink); color: #fff; }
-.btnDark { background: var(--ink); border-color: var(--ink); color: #fff; }
-.btnDark:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .btnPhone { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .btnRow, .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -191,20 +189,29 @@ main { overflow-x: clip; }
 .mapPlaceholder a { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
 .mapNote { max-width: 44ch; font-size: .95rem; color: var(--text-light); }
 
-/* Footer: a gold card with the number to call lies over the edge of the page */
-.footer { margin-top: clamp(130px, 13vw, 210px); background: var(--ink); color: #dde6ec; }
+/* Footer: a slim white bar with the contact details lies over the edge of the page */
+.footer { margin-top: clamp(96px, 9vw, 140px); background: var(--ink); color: #dde6ec; }
 .footer :focus-visible { outline-color: var(--gold); }
 .footer > .wrap { padding-bottom: 28px; }
-.footerCall { position: relative; top: clamp(-120px, -7vw, -76px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 48px; padding: clamp(26px, 3.6vw, 60px) clamp(22px, 4.4vw, 72px); border-radius: var(--corner); background: var(--gold); color: var(--ink); }
+.footerCall { position: relative; top: -36px; display: flex; align-items: center; min-height: 72px; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); }
 .footerCall :focus-visible { outline-color: var(--ink); }
-.footerPhone { display: inline-block; font: 800 clamp(2.5rem, 1rem + 6vw, 6.6rem)/1 var(--f-head); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.footerPhone:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
-.footerContact { display: flex; flex-wrap: wrap; gap: 2px 32px; margin-top: 14px; font-weight: 600; }
-.footerContact a, .footerBottom a { padding: 6px 0; }
-.footerContact a { text-decoration: underline; text-decoration-color: rgba(28, 43, 54, .4); text-underline-offset: 6px; }
-.footerContact a:hover { text-decoration-color: currentColor; }
+.footerCall a { white-space: nowrap; }
+.footerCall a:not(.btn) { display: flex; align-items: center; gap: 12px; padding: 8px clamp(12px, 2vw, 30px) 8px 12px; font-weight: 600; }
+.footerCall a:not(.btn) + a:not(.btn) { border-left: 1px solid var(--line); padding-left: clamp(12px, 2vw, 30px); }
+.footerCall a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.footerCall a svg { flex: none; box-sizing: content-box; padding: 9px; border-radius: 10px; background: #fff1cc; transition: background-color .25s; }
+.footerCall a:hover svg { background: var(--gold); }
+.footerCall .btn { margin-left: auto; }
+@media (max-width: 1240px) { .footerCall { justify-content: space-between; } .footerCall .btn { display: none; } }
+@media (max-width: 1080px) { .footerCall a:not(.btn) { gap: 9px; font-size: .9375rem; } }
+@media (max-width: 820px) {
+  .footerCall { flex-direction: column; align-items: stretch; padding: 6px 14px; }
+  .footerCall a:not(.btn), .footerCall a:not(.btn) + a:not(.btn) { padding: 9px 0; border-left: 0; font-size: 1rem; white-space: normal; }
+  .footerCall a + a:not(.btn) { border-top: 1px solid var(--line); }
+}
+.footerBottom a { padding: 6px 0; }
 .footerLink:hover, .footerBottom a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.footerTop { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 6vw, 110px); align-items: center; }
+.footerTop { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 6vw, 110px); align-items: center; padding-top: 24px; }
 .footerLead { max-width: 34ch; font: 600 clamp(1.2rem, 1rem + .8vw, 1.65rem)/1.4 var(--f-head); color: #fff; }
 .footer .weekFern .dayClosed abbr { color: #a9b9c5; }
 .footer .weekFern .dayClosed i { background: #6b8192; }
@@ -265,7 +272,6 @@ main { overflow-x: clip; }
   .faqGrid summary :is(h2, h3) { font-size: 1.1rem; }
   .faqGrid details > p { padding-left: 60px; }
   .footer { padding-bottom: 66px; }
-  .footerCall .btn { width: 100%; }
   .footerLinks { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; border: 0; }
   .footerGroup { border-top: 1px solid #3a4f5e; }
   .footerGroup .footerTitle { margin: 0; }

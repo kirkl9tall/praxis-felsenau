@@ -57,6 +57,7 @@
 .aboutFacts dd { max-width: 58ch; color: var(--text-light); }
 .aboutPhoto { position: relative; padding-bottom: 12%; }
 .aboutPhoto .leaf { aspect-ratio: 4 / 3.3; }
+.aboutPhoto img { object-position: 16% 50%; }
 .aboutPhoto .stem { width: 58%; margin-top: 10px; }
 
 /* ── Services: a grid of tiles for every group ── */
@@ -65,43 +66,54 @@
 .sectionHead p { max-width: 68ch; font-size: 1.125rem; }
 .services .btn { margin-top: clamp(32px, 4vw, 56px); }
 
-.serviceGroups { display: grid; gap: clamp(36px, 4.4vw, 72px); }
-.serviceGroup { --gap: clamp(10px, 1vw, 16px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-.serviceGroup > ul { display: contents; }
-.groupTitle { position: relative; display: flex; align-items: flex-end; padding: clamp(20px, 1.8vw, 30px); padding-top: 60px; border-radius: var(--corner); background: var(--ink); color: #fff; font-size: clamp(1.4rem, .8rem + 1.2vw, 2.05rem); font-weight: 750; hyphens: manual; }
-.groupTitle::before { content: ""; position: absolute; left: clamp(20px, 1.8vw, 30px); top: clamp(24px, 2vw, 34px); width: 56px; height: 5px; border-radius: 5px; background: var(--fern); }
+.serviceGroups { display: grid; gap: clamp(26px, 2.6vw, 40px); }
+.serviceGroup { --gap: 10px; display: grid; grid-template-columns: clamp(210px, 19vw, 270px) minmax(0, 1fr); gap: var(--gap); }
+.groupTitle { position: relative; z-index: 1; display: flex; align-items: flex-end; padding: 54px 22px 20px; border-radius: 18px; background: var(--ink); color: #fff; font-size: clamp(1.25rem, .9rem + .7vw, 1.6rem); font-weight: 750; hyphens: manual; }
+.groupTitle::before { content: ""; position: absolute; left: 22px; top: 24px; width: 48px; height: 4px; border-radius: 4px; background: var(--fern); }
 .serviceGroup:nth-child(even) .groupTitle { background: var(--gold); color: var(--ink); }
 .serviceGroup:nth-child(even) .groupTitle::before { background: var(--ink); }
-.service { position: relative; grid-column: span var(--w); display: flex; flex-direction: column; min-height: 330px; padding: 10px; border-radius: var(--corner); background: #fff; }
+.serviceRows { display: grid; gap: var(--gap); }
+.serviceRow { container-type: inline-size; display: flex; gap: var(--gap); }
+.service { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; height: 252px; padding: 7px; overflow: hidden; border-radius: 18px; background: #fff; }
 .page .service { box-shadow: inset 0 0 0 1px var(--line); }
-.servicePic { position: relative; flex: 1 0 170px; overflow: hidden; border-radius: calc(var(--corner) - 8px); background: var(--mist-deep); }
-.servicePic img { object-fit: cover; transition: transform .8s var(--ease); }
-.serviceLink:hover .servicePic img { transform: scale(1.06); }
-.serviceText { position: relative; padding: 16px 12px 12px; }
-.serviceText > :first-child { padding-right: 34px; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
-.serviceText p { max-width: 46ch; margin-top: 7px; font-size: 1rem; line-height: 1.5; color: var(--text-light); hyphens: auto; }
+.servicePic { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--mist-deep); }
+.servicePic img { object-fit: cover; object-position: 50% 30%; transition: transform 1s var(--ease); }
+.serviceText { padding: 11px 10px 8px; }
+.serviceText > :first-child { font-size: 1.0625rem; hyphens: auto; font-weight: 700; line-height: 1.25; }
 .serviceText a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.serviceLink .serviceText { position: static; }
-.serviceText svg { position: absolute; right: 18px; top: 18px; padding: 10px; width: 42px; height: 42px; border-radius: var(--corner-s); background: var(--gold); opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .4s var(--ease); }
-.serviceLink:is(:hover, :focus-within) svg { opacity: 1; transform: none; }
-.serviceLink:hover .serviceText a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .serviceText a:focus-visible { outline: none; }
-.service:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
-@media (min-width: 1101px) {
-  .serviceWide { flex-direction: row; }
-  .serviceWide .servicePic { flex: 0 0 52%; }
-  .serviceWide .serviceText { align-self: flex-end; padding: 16px 16px 14px 22px; }
-  .serviceWide .serviceText > :first-child { padding-right: 0; font-size: clamp(1.25rem, .9rem + .7vw, 1.6rem); }
-}
+.service:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.serviceMore p { margin-top: 5px; font-size: .9375rem; line-height: 1.45; color: var(--text-light); }
+.service > svg { position: absolute; right: 13px; top: 13px; box-sizing: content-box; padding: 6px; border-radius: 9px; background: #fff1cc; transition: background-color .3s; }
+.service:is(:hover, :focus-within) > svg { background: var(--gold); }
 
-/* Full text of a service without a page of its own (/leistungen) */
-.serviceDetails { grid-column: 1 / -1; padding: clamp(24px, 3vw, 48px); border-radius: var(--corner); background: var(--mist); }
-.serviceDetails:target { box-shadow: inset 0 0 0 3px var(--gold); }
-.serviceDetails > :first-child { font-size: clamp(1.3rem, 1.1rem + .7vw, 1.65rem); margin-bottom: 20px; }
-.serviceDetails > div { display: grid; gap: 22px clamp(28px, 4vw, 64px); }
-.serviceDetails h4 { margin-bottom: 6px; font-size: 1.0625rem; letter-spacing: 0; }
-.serviceDetails p { max-width: 68ch; }
-@media (min-width: 760px) { .serviceDetails > div { grid-template-columns: 1fr 1fr; } }
+/* With a mouse: one service of a row is open, the first in the upper row, the last in the lower one */
+@media (min-width: 1101px) and (hover: hover) {
+  .serviceRow { --open: 2.1; }
+  .service { transition: flex-grow .6s var(--ease); }
+  .serviceMore { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .3s; }
+  /* The text has its final width from the start, so its lines do not jump while the card opens */
+  .serviceMore p { overflow: hidden; width: calc((100cqw - (var(--n) - 1) * var(--gap)) * var(--open) / (var(--n) - 1 + var(--open)) - 34px); min-height: 0; margin: 0; }
+  .service:is(:hover, :has(a:focus-visible)),
+  .serviceRow:not(:has(.service:hover, a:focus-visible)):first-child .service:first-child,
+  .serviceRow:not(:has(.service:hover, a:focus-visible)):not(:first-child) .service:last-child { flex-grow: var(--open); }
+  .service:is(:hover, :has(a:focus-visible)) .serviceMore,
+  .serviceRow:not(:has(.service:hover, a:focus-visible)):first-child .service:first-child .serviceMore,
+  .serviceRow:not(:has(.service:hover, a:focus-visible)):not(:first-child) .service:last-child .serviceMore { grid-template-rows: 1fr; opacity: 1; }
+  .service:is(:hover, :has(a:focus-visible)) .servicePic img { transform: scale(1.05); }
+}
+@media (max-width: 1240px) { .serviceText > :first-child { font-size: .9375rem; } }
+/* A service alone in its group: photo beside the text */
+@media (min-width: 761px) {
+  .service:only-child { flex-direction: row; align-items: flex-end; }
+  .service:only-child .servicePic { align-self: stretch; flex: 0 0 44%; }
+  .service:only-child .serviceText { flex: 1; padding: 0 22px 14px; }
+  .service:only-child .serviceMore p { width: auto; }
+}
+/* Large touch screens have no pointing: every service shows its text */
+@media (min-width: 1101px) and (hover: none) {
+  .service { height: 330px; }
+}
 
 .longevityStrip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding-block: clamp(22px, 3vw, 40px); border-block: 1px solid var(--line); }
 .longevityStrip h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.75rem); }
@@ -195,33 +207,61 @@
 .contactMap { display: grid; gap: 28px; grid-template-rows: 1fr auto; }
 
 /* ── Partner ── */
-.partner { border-top: 1px solid var(--line); padding-block: 32px; }
-.partner .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(24px, 4vw, 56px); }
-.partner .wrap > div { flex: 1 1 300px; }
-.partner h2 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); margin-bottom: 6px; }
+.partner { padding-bottom: clamp(16px, 2vw, 32px); }
+/* Blush and rose, from the lettering of the partner's logo: this part is about aesthetics, not illness */
+.partnerCard { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 22px clamp(24px, 4vw, 56px); padding: clamp(24px, 3.2vw, 48px); border-radius: var(--corner); background: linear-gradient(105deg, #fbe3dd, #f4bfb6 62%, #eaa198); }
+.partnerCard::before, .partnerCard::after { content: ""; position: absolute; right: -90px; top: 50%; width: 380px; aspect-ratio: 1; margin-top: -190px; border: 1.5px solid rgba(255, 255, 255, .75); border-radius: 50%; animation: breathe 7s ease-in-out infinite; }
+.partnerCard::after { right: -10px; width: 220px; margin-top: -110px; animation-delay: -3.5s; }
+@keyframes breathe { 50% { transform: scale(1.09); } }
+@media (prefers-reduced-motion: reduce) { .partnerCard::before, .partnerCard::after { animation: none; } }
+.partnerCard > * { position: relative; z-index: 1; }
+.partnerCard img { border-radius: 50%; background: #fff; }
+.partnerCard > div { flex: 1 1 300px; }
+.partnerCard .btn { background: #7d2f33; border-color: #7d2f33; color: #fff; }
+.partnerCard .btn:hover { background: #fff; border-color: #fff; color: #7d2f33; }
+.partner h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); margin-bottom: 6px; }
 
 /* ── Longevity: its files stay untouched, only its fixed blue, green and purple become the
    colours of this site. Without these lines the section still works, in its old colours. ── */
 .prpLongevitySection.prpLongevitySection.prpLongevitySection { background: #fff !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection :is(.prpCard, .prpFilterBtn, .prpExpandBtn, .prpModalBtn) { border-color: var(--line) !important; }
+/* Every card has a colour of its own; all are equally light, so the dark text stays readable */
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard { --tone: var(--gold); --pale: color-mix(in srgb, var(--tone) 16%, #fff); background: linear-gradient(color-mix(in srgb, var(--tone) 30%, #fff), #fff 210px) !important; border-color: color-mix(in srgb, var(--tone) 55%, #fff) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(2) { --tone: #ff8e72; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(3) { --tone: #5fc4b8; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(4) { --tone: #ffa02e; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(5) { --tone: #b7a3ea; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(6) { --tone: #7cc0ec; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(7) { --tone: #f59ab5; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(8) { --tone: #8ccf7e; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(9) { --tone: #4fc3d9; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(10) { --tone: #ffb38a; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(11) { --tone: #c6d64f; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(12) { --tone: #94a8f0; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(13) { --tone: #d99be0; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:nth-child(14) { --tone: #e0b878; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:not(.prpCardStar)::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--tone); }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpIconWrap:not(.prpIconWrapStar) svg { color: var(--ink); stroke: var(--ink); }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtn svg { flex: none; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpIconWrap svg { transition: transform .5s var(--ease); }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:hover .prpIconWrap svg { transform: scale(1.18) rotate(-6deg); }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection :is(.prpFilterBtn, .prpExpandBtn, .prpModalBtn) { border-color: var(--line) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpFilterBtn:not(.prpFilterActive):hover { background: var(--mist) !important; border-color: var(--slate) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpFilterActive { background: var(--ink) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:hover { border-color: var(--slate) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardStar { border-color: var(--gold) !important; background: #fff !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCard:hover { border-color: var(--tone) !important; box-shadow: 0 18px 34px -16px var(--tone) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardStar { border-color: var(--gold) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpStarStrip { background: var(--fern) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBadge { background: var(--mist) !important; border: 1px solid var(--line) !important; color: var(--ink) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBadge { background: #fff !important; border: 1px solid var(--tone) !important; color: var(--ink) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBadge_star { background: var(--gold) !important; border-color: var(--gold) !important; box-shadow: none !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBadgeStarIcon svg, .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBadgeStarIcon svg * { fill: var(--ink) !important; stroke: var(--ink) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpPriceVal { background: var(--mist) !important; border-color: var(--line) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpIconWrap { background: var(--mist) !important; border-color: var(--line) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpPriceVal { background: var(--tone) !important; border-color: var(--tone) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpIconWrap { background: var(--tone) !important; border-color: var(--tone) !important; box-shadow: none !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpIconWrapStar { background: var(--ink) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpTagPill { background: var(--mist) !important; border-color: var(--line) !important; color: var(--slate) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBenefitsBox { background: #f7f9fb !important; border-color: var(--mist-deep) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpTagPill { background: var(--pale) !important; border-color: transparent !important; color: var(--ink) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpBenefitsBox { background: var(--pale) !important; border-color: transparent !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection :is(.prpBenefitsTitle, .prpNoteText, .prpBenefitText) { color: var(--text-light) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardFooter { border-color: var(--mist-deep) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtn { background: var(--ink) !important; color: #fff !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtn:hover { background: var(--slate) !important; }
-.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtnStar, .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtnStar:hover { background: var(--gold) !important; color: var(--ink) !important; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtn { background: var(--tone) !important; color: var(--ink) !important; white-space: nowrap; }
+.prpLongevitySection.prpLongevitySection.prpLongevitySection .prpCardBtn:hover { background: var(--ink) !important; color: #fff !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpHeaderPill { background: var(--mist) !important; border-color: var(--line) !important; color: var(--ink) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpHeaderDot { box-shadow: 0 0 0 3px rgba(245, 130, 42, .25) !important; }
 .prpLongevitySection.prpLongevitySection.prpLongevitySection .prpHeaderLine { background: var(--fern) !important; }
@@ -251,23 +291,35 @@
   .teamPair li { max-width: 620px; }
 }
 
-/* Smaller screens: the photo stands beside the text */
+/* Smaller screens: name of the group on top, small cards below it */
 @media (max-width: 1100px) {
-  .serviceGroup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .groupTitle { grid-column: 1 / -1; padding-top: 56px; }
-  .service { grid-column: auto; min-height: 0; flex-direction: row; align-items: stretch; }
-  .service:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .servicePic { flex: 0 0 clamp(96px, 15vw, 130px); min-height: 120px; }
-  .serviceText { align-self: center; padding: 8px 10px 8px 16px; }
-  .serviceText > :first-child { padding-right: 0; font-size: 1.125rem; }
-  .serviceText svg { display: none; }
+  .serviceGroup { grid-template-columns: minmax(0, 1fr); }
+  .groupTitle { padding: 40px 20px 16px; }
+  .groupTitle::before { left: 20px; top: 20px; }
+  .service { height: auto; }
+  .servicePic { flex: none; height: 130px; }
+  .service:only-child .servicePic { height: auto; min-height: 150px; }
 }
+
+@media (max-width: 760px) {
+  .groupTitle { padding: 34px 18px 14px; font-size: 1.25rem; }
+  .groupTitle::before { left: 18px; top: 18px; width: 36px; }
+  .serviceRows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .serviceRow { display: contents; }
+  .service { padding: 6px; }
+  .servicePic, .service:only-child .servicePic { height: 92px; min-height: 0; }
+  .serviceText { padding: 9px 8px 10px; }
+  .serviceText > :first-child { font-size: 1rem; }
+  .serviceMore, .service > svg { display: none; }
+  /* An odd one at the end takes the whole row */
+  .serviceRow:last-child:not(:first-child) .service:nth-child(2):last-child, .service:only-child { grid-column: 1 / -1; }
+}
+@media (max-width: 340px) { .serviceRows { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 640px) {
   .heroInner { padding-block: 24px 36px; gap: 26px; }
   .heroText > p { margin: 16px 0 22px; font-size: 1.0625rem; }
   .hero .weekFern { margin-top: 26px; }
-  .serviceGroup { grid-template-columns: minmax(0, 1fr); }
   .team .sectionHead, .homeBlog .sectionHead { grid-template-columns: 1fr; }
   .teamPair li { align-items: center; }
   .tiles { gap: 0; }
