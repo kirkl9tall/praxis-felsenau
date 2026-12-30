@@ -31,8 +31,8 @@ export const TEAM = [
    Until the practice answers: no title, no career, no languages, no Physician schema.
    Move an entry to TEAM as soon as it is confirmed. */
 export const TEAM_UNCONFIRMED = [
-  { slug: 'dr-fedi-farah', name: 'Fedi Farah', title: 'Fedi Farah | Praxis Felsenau, Wald ZH' },
-  { slug: 'dr-mariem', name: 'Mariem', title: 'Mariem | Praxis Felsenau, Wald ZH' },
+  { slug: 'dr-fedi-farah', name: 'Fedi Farah', initials: 'FF', title: 'Fedi Farah | Praxis Felsenau, Wald ZH' },
+  { slug: 'dr-mariem', name: 'Mariem', initials: 'M', title: 'Mariem | Praxis Felsenau, Wald ZH' },
 ];
 
 /* Below the bio: what a patient wants to know before the first visit */

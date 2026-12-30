@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '@/data/siteData';
-import { TEAM, TEAM_UNCONFIRMED } from '@/data/team';
+import { TEAM } from '@/data/team';
 import { breadcrumb } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
 import PageHead from '@/components/PageHead';
 import BookingBox from '@/components/BookingBox';
+import GroupTeam, { LocalTeam } from '@/components/GroupTeam';
 
 export const metadata = pageMeta({
   title: `Team & Ärzte | ${SITE.name}, Wald ZH`,
@@ -32,12 +33,8 @@ export default function TeamPage() {
             </li>
           ))}
         </ul>
-        <section className="block">
-          <h2>Weitere Mitglieder des Teams</h2>
-          <ul className="linkList" role="list">
-            {TEAM_UNCONFIRMED.map((d) => <li key={d.slug}><Link href={`/aerzte/${d.slug}`}>{d.name}</Link></li>)}
-          </ul>
-        </section>
+        <LocalTeam />
+        <GroupTeam />
         <BookingBox />
       </div>
     </main>
