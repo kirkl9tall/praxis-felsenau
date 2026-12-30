@@ -1,145 +1,95 @@
-/* ══════════════════════════════════════════════
-   Praxis Felsenau – Global Styles
-   Swiss Clinical Premium Design System
-   ══════════════════════════════════════════════ */
+/* Praxis Felsenau: colours, type and the basics of every page.
+   Everything comes from the fern of the logo: its slate lettering, its gold-to-orange leaves, and the
+   shape of one leaf, which is a box with two round and two pointed corners.
+   Slate and mist build the page. Gold means one thing in a button: an appointment. */
 
 :root {
-  /* ── Brand Colors — Felsenau Exact Logo Yellow & Soft Slate ── */
-  --teal-light:       #FFC023;   /* Primary Exact Logo Yellow */
-  --teal-dark:        #64748B;   /* Soft Slate 500 (Accessible dark grey/slate) */
-  --teal-text:        #475569;   /* Text Slate 600 */
-  --teal-mid:         #94A3B8;   /* Light Slate 400 */
-  --teal-pale:        #FFFAEC;   /* Very Light Warm Cream tint */
-  --teal-mint:        #FFF5D6;   /* Light Yellow Tint */
-  --accent-green:     #FFC023;   /* Primary Logo Yellow */
-  --accent-green-dark:#E5A91E;   /* Darker Yellow for hover */
-  --grey:             #64748B;   /* Slate 500 */
-  --grey-light:       #94A3B8;   /* Slate 400 */
-  --grey-pale:        #F8FAFC;   /* Slate 50 */
+  --ink: #1c2b36;
+  --slate: #33495a;
+  --text: #1c2b36;
+  --text-light: #465a69;
+  --mist: #f0f4f7;
+  --mist-deep: #dfe7ed;
+  --line: #d3dde4;
+  --white: #fff;
+  --gold: #ffc023;
+  --amber: #fba32a;
+  --orange: #f5822a;
+  --fern: linear-gradient(90deg, #ffc723, #f5822a);
 
-  /* ── Warm Sunset Orange (Warm companion to Yellow & Slate) ── */
-  --orange:           #F97316;   /* Vibrant Warm Sunset Orange */
-  --orange-dark:      #EA580C;   /* Deep Tangerine / High Contrast Text */
-  --orange-deep:      #C2410C;   /* Accessible Dark Burnt Amber */
-  --orange-light:     #FB923C;   /* Light Warm Amber */
-  --orange-pale:      #FFF7ED;   /* Soft Warm Peach Tint */
-  --orange-glow:      rgba(249, 115, 22, 0.35);
-  --grad-warm:        linear-gradient(135deg, var(--teal-light) 0%, var(--orange) 100%);
-  --grad-warm-hover:  linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+  /* One leaf. "Up" sits on its stem at the bottom left, "down" at the top left */
+  --leaf-up: 70% 0 70% 0;
+  --leaf-down: 0 70% 0 70%;
+  /* The same corners for boxes with text */
+  --corner: clamp(30px, 4vw, 64px) 0;
 
-  /* ── Legacy aliases (keep components working seamlessly) ── */
-  --navy:             #64748B;   /* Soft Slate 500 */
-  --navy-dark:        #475569;   /* Deep Slate 600 */
-  --green:            var(--teal-light);
-  --green-dark:       var(--teal-dark);
-  --green-light:      #FFD25B;
-  --green-pale:       var(--teal-pale);
-  --green-mint:       var(--teal-mint);
+  /* Used by the section "Regenerative Medizin & Longevity" and its window */
+  --navy: #1c2b36;
+  --navy-dark: #15212a;
+  --teal-light: #3f586b;
+  --teal-dark: #1c2b36;
+  --accent-green: #f5822a;
+  --slate-200: #dfe7ed;
 
-  /* ── Neutrals ── */
-  --cream:            #F8FAFC;
-  --warm-white:       #FFFFFF;
-  --sand:             #F1F5F9;
-  --sand-light:       #F8FAFC;
-  --text:             #334155;
-  --text-light:       #64748B;
-  --white:            #FFFFFF;
-  --border:           #E2E8F0;
+  --f-body: var(--font-text), system-ui, sans-serif;
+  --f-head: var(--font-display), system-ui, sans-serif;
 
-  /* ── Fonts ── */
-  --f-head: var(--font-playfair-display), Georgia, serif;
-  --f-body: var(--font-source-sans-3), system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .9, .25, 1);
+  --gutter: clamp(18px, 4vw, 64px);
+  --space: clamp(64px, 8vw, 128px);
 }
 
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   scroll-behavior: smooth;
-  max-width: 100vw;
-  overflow-x: clip;
+  scroll-padding-top: 110px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   color: var(--text);
-  background: var(--warm-white);
-  max-width: 100vw;
+  accent-color: var(--slate);
+  caret-color: var(--slate);
+  background: var(--white);
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+img, svg { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"] { list-style: none; }
+abbr[title] { text-decoration: none; }
+main:focus, #main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--gold); color: var(--ink); }
+
+h1, h2, h3, h4 { font-family: var(--f-head); color: var(--ink); line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(min(2.1rem, 9.2vw), 1.35rem + 2.7vw, 3.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -.028em; hyphens: manual; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); font-weight: 750; letter-spacing: -.022em; }
+h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+p { text-wrap: pretty; }
+
+.wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
+
+.srOnly {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
 }
 
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
-}
-
-img {
-  display: block;
-}
-
-p, h1, h2, h3, h4, h5, h6, span, a, li {
-  overflow-wrap: break-word;
-}
-
-/* ── Animations ── */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulseLight {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.6;
-  }
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-6px);
-  }
-}
+.skipLink { position: fixed; left: 12px; top: -80px; z-index: 10000; padding: 12px 20px; background: var(--ink); color: #fff; font-weight: 600; }
+.skipLink:focus { top: 12px; }
 
 @keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(16px);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
 
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
