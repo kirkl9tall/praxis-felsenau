@@ -1,6 +1,5 @@
 /* Service names, card texts and links: the one source for the whole site.
-   The wording comes from the practice. A service without "href" has no page of its own:
-   its card is text without a link, and its full text is on /leistungen. */
+   The wording comes from the practice. Every service has a page of its own. */
 
 export const SERVICES_INTRO =
   "Als Hausarztpraxis sind wir Ihre erste Anlaufstelle für alle Gesundheitsfragen – für Patientinnen und Patienten jeden Alters. Wir untersuchen, behandeln und begleiten Sie langfristig. Wenn eine weitere Abklärung nötig ist, überweisen wir Sie an Fachärztinnen und Fachärzte oder ins Spital und koordinieren die Behandlung.";
@@ -13,6 +12,7 @@ export const SERVICE_GROUPS = [
         "slug": "allgemeine-untersuchung",
         "title": "Allgemeine Untersuchung",
         "text": "Kontrolle von Herz, Lunge, Blutdruck, Gewicht, Vitalzeichen und Stoffwechselwerten.",
+        "href": "/leistungen/allgemeine-untersuchung",
         "img": "/images/services/untersuchung-abhoeren.webp",
         "imgAlt": "Ärztin hört einen Patienten mit dem Stethoskop ab"
       },
@@ -28,6 +28,7 @@ export const SERVICE_GROUPS = [
         "slug": "chronische-krankheiten",
         "title": "Chronische Krankheiten",
         "text": "Regelmässige Kontrolle und Behandlung bekannter Krankheiten wie Bluthochdruck, Diabetes, erhöhte Blutfette, Herz-, Lungen- oder Schilddrüsenerkrankungen.",
+        "href": "/leistungen/chronische-krankheiten",
         "img": "/images/services/blutdruckmessung.webp",
         "imgAlt": "Blutdruckmessung am Oberarm"
       },
@@ -125,6 +126,7 @@ export const SERVICE_GROUPS = [
         "slug": "rezepte-zeugnisse-atteste",
         "title": "Rezepte, Zeugnisse & Atteste",
         "text": "Rezepte, Arbeitsunfähigkeitszeugnisse, ärztliche Berichte und Verordnungen (z. B. Spitex, Physiotherapie).",
+        "href": "/leistungen/rezepte-zeugnisse-atteste",
         "img": "/images/services/bericht-auf-klemmbrett.webp",
         "imgAlt": "Notizen auf einem Klemmbrett"
       },
@@ -145,6 +147,7 @@ export const SERVICE_GROUPS = [
         "slug": "ueberweisung-koordination",
         "title": "Überweisung & Koordination",
         "text": "Wir überweisen Sie an Fachärztinnen, Fachärzte oder Spitäler, senden die Unterlagen mit und besprechen die Resultate mit Ihnen.",
+        "href": "/leistungen/ueberweisung-koordination",
         "img": "/images/services/arzt-bespricht-unterlagen.webp",
         "imgAlt": "Arzt bespricht Unterlagen mit einer Patientin"
       }
@@ -153,12 +156,6 @@ export const SERVICE_GROUPS = [
 ];
 
 export const SERVICES = SERVICE_GROUPS.flatMap((group) => group.services);
-
-/* Services with a page of their own */
-export const SERVICE_PAGES = SERVICES.filter((s) => s.href);
-
-/* The one place that knows where a service is explained */
-export const serviceHref = (s) => s.href || `/leistungen#${s.slug}`;
 
 export const getService = (slug) => {
   const service = SERVICES.find((s) => s.slug === slug);

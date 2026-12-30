@@ -4,13 +4,16 @@ import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right.mjs';
 import { SERVICE_GROUPS } from '@/data/services';
 import { noBreak } from '@/utils/noBreak';
 
-/* Which tiles are wide, by number of services. With the title tile they always fill rows of four. */
-const WIDE = { 1: { 0: 3 }, 4: { 0: 2, 2: 2, 3: 2 }, 5: { 0: 2, 4: 2 }, 6: { 0: 2 } };
+/* At most four services stand in one row; more are split into two rows */
+const rows = (services) => {
+  const first = services.length > 4 ? Math.ceil(services.length / 2) : services.length;
+  return [services.slice(0, first), services.slice(first)].filter((row) => row.length);
+};
 
-/* Every group of services is a grid of tiles: the name of the group, then one tile with a photo for
-   each service. A service without a page of its own is text without a link; on /leistungen it leads
-   to its text further down (details). level: heading level of the groups. */
-export default function ServiceTiles({ level = 3, details }) {
+/* Every group is a coloured card with its name, and beside it the services. With a mouse, one service
+   of a row is open and shows its text; pointing at another one opens that one instead (CSS only).
+   level: heading level of the groups. */
+export default function ServiceTiles({ level = 3 }) {
   const Group = `h${level}`;
   const Title = `h${level + 1}`;
   return (
@@ -18,27 +21,24 @@ export default function ServiceTiles({ level = 3, details }) {
       {SERVICE_GROUPS.map((group) => (
         <section key={group.title} className="serviceGroup">
           <Group className="groupTitle">{group.title}</Group>
-          <ul role="list">
-            {group.services.map((s, i) => {
-              const href = s.href || (details && `#${s.slug}`);
-              const width = WIDE[group.services.length]?.[i] || 1;
-              return (
-                <li key={s.slug} className={`service ${width > 1 ? 'serviceWide' : ''} ${href ? 'serviceLink' : ''}`} style={{ '--w': width }}>
-                  <div className="servicePic">
-                    <Image src={s.img} alt={s.imgAlt} fill loading="lazy" sizes={width > 1 ? '(max-width: 1100px) 130px, 500px' : '(max-width: 1100px) 130px, 360px'} />
-                  </div>
-                  <div className="serviceText">
-                    <Title>{href ? <Link href={href}>{s.title}</Link> : s.title}</Title>
-                    <p>{noBreak(s.text)}</p>
-                    {href && <ArrowRight size={20} aria-hidden="true" />}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          {details && group.services.filter((s) => !s.href).map((s) => (
-            <div key={s.slug} id={s.slug} className="serviceDetails">{details(s)}</div>
-          ))}
+          <div className="serviceRows">
+            {rows(group.services).map((row) => (
+              <ul key={row[0].slug} role="list" className="serviceRow" style={{ '--n': row.length }}>
+                {row.map((s) => (
+                  <li key={s.slug} className="service">
+                    <div className="servicePic">
+                      <Image src={s.img} alt={s.imgAlt} fill loading="lazy" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 540px" />
+                    </div>
+                    <div className="serviceText">
+                      <Title><Link href={s.href}>{s.title}</Link></Title>
+                      <div className="serviceMore"><p>{noBreak(s.text)}</p></div>
+                    </div>
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </section>
       ))}
     </div>

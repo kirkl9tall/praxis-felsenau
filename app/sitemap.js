@@ -1,5 +1,5 @@
 import { SITE } from '@/data/siteData';
-import { SERVICE_PAGES } from '@/data/services';
+import { SERVICES } from '@/data/services';
 import { TEAM, TEAM_UNCONFIRMED } from '@/data/team';
 import { ARTICLES } from '@/data/articles';
 
@@ -9,7 +9,7 @@ export default function sitemap() {
   return [
     '',
     '/leistungen',
-    ...SERVICE_PAGES.map((s) => s.href),
+    ...SERVICES.map((s) => s.href),
     '/leistungen/prp-therapie',
     '/leistungen/naturmedizin',
     '/leistungen/urologie',

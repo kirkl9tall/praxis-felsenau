@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { SERVICE_PAGES } from '@/data/services';
+import { SERVICES } from '@/data/services';
 import { SERVICE_TEXTS } from '@/data/serviceTexts';
 import { UNCHANGED_TEXTS } from '@/data/unchangedTexts';
 import { UROLOGIE_TEXT } from '@/data/urologieText';
@@ -8,7 +8,7 @@ import ServicePage from '@/components/ServicePage';
 import TopicPage from '@/components/TopicPage';
 
 /* Verkehrsmedizin has a file of its own, because its address is /verkehrsmedizin */
-const PAGES = SERVICE_PAGES.filter((s) => s.href.startsWith('/leistungen/')).map((s) => s.slug);
+const PAGES = SERVICES.filter((s) => s.href.startsWith('/leistungen/')).map((s) => s.slug);
 const TOPICS = { ...UNCHANGED_TEXTS, urologie: UROLOGIE_TEXT };
 
 export const dynamicParams = false;

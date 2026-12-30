@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { SITE } from '@/data/siteData';
-import { SERVICES_INTRO, SERVICE_GROUPS, serviceHref } from '@/data/services';
-import { SERVICE_TEXTS } from '@/data/serviceTexts';
+import { SERVICES_INTRO, SERVICE_GROUPS } from '@/data/services';
 import { CLINIC, breadcrumb } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
@@ -32,23 +31,11 @@ const pageSchema = {
       name: group.title,
       itemListElement: group.services.map((s) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${SITE.url}${serviceHref(s)}` },
+        itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${SITE.url}${s.href}` },
       })),
     })),
   },
 };
-
-/* Services without a page of their own: the full text is here */
-const details = (service) => (
-  <>
-    <h3>{service.title} in Wald ZH</h3>
-    <div>
-      {SERVICE_TEXTS[service.slug].sections.map((s) => (
-        <div key={s.heading}><h4>{s.heading}</h4><p>{s.text}</p></div>
-      ))}
-    </div>
-  </>
-);
 
 export default function LeistungenPage() {
   return (
@@ -57,7 +44,7 @@ export default function LeistungenPage() {
       <JsonLd data={breadcrumb(['Leistungen', '/leistungen'])} />
       <PageHead back={['Startseite', '/']} title="Leistungen in Wald ZH" text={SERVICES_INTRO} />
       <div className="wrap page">
-        <ServiceTiles level={2} details={details} />
+        <ServiceTiles level={2} />
         <section className="longevityStrip">
           <h2>Regenerative Medizin &amp; Longevity</h2>
           <ul role="list">

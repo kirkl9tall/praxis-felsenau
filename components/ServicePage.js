@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SITE, AERZTEFON } from '@/data/siteData';
-import { getService, getServices, serviceHref } from '@/data/services';
+import { getService, getServices } from '@/data/services';
 import { SERVICE_TEXTS } from '@/data/serviceTexts';
 import { TEAM } from '@/data/team';
 import { articlesFor } from '@/data/articles';
@@ -63,7 +63,7 @@ export default function ServicePage({ slug }) {
         <section className="block">
           <h2>Weiterlesen</h2>
           <ul className="linkList" role="list">
-            {getServices(relatedSlugs).map((s) => <li key={s.slug}><Link href={serviceHref(s)}>{s.title}</Link><span>{noBreak(s.text)}</span></li>)}
+            {getServices(relatedSlugs).map((s) => <li key={s.slug}><Link href={s.href}>{s.title}</Link><span>{noBreak(s.text)}</span></li>)}
             {articlesFor(slug).map((a) => <li key={a.slug}><Link href={`/ratgeber/${a.slug}`}>{a.title}</Link><span>{a.intro}</span></li>)}
           </ul>
         </section>

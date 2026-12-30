@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SITE } from '@/data/siteData';
 import { ARTICLES, getArticle } from '@/data/articles';
-import { serviceHref } from '@/data/services';
 import { CLINIC, breadcrumb } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import { noBreak } from '@/utils/noBreak';
@@ -71,7 +70,7 @@ export default async function ArticlePage({ params }) {
             ))}
             <p className="articleNote">
               Dieser Beitrag ersetzt keine ärztliche Untersuchung.{' '}
-              <Link href={serviceHref(service)} className="textLink">Zur Leistung: {service.title}</Link>
+              <Link href={service.href} className="textLink">Zur Leistung: {service.title}</Link>
             </p>
             <BookingBox />
           </div>

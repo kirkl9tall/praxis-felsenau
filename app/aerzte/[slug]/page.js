@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { SITE } from '@/data/siteData';
 import { TEAM, TEAM_UNCONFIRMED, DOCTOR_MORE } from '@/data/team';
-import { getServices, serviceHref } from '@/data/services';
+import { getServices } from '@/data/services';
 import { CLINIC, breadcrumb, doctorId } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import { noBreak } from '@/utils/noBreak';
@@ -82,7 +82,7 @@ export default async function DoctorPage({ params }) {
         <section className="block">
           <h2>Leistungen</h2>
           <ul className="linkList" role="list">
-            {getServices(more.serviceSlugs).map((s) => <li key={s.slug}><Link href={serviceHref(s)}>{s.title}</Link><span>{noBreak(s.text)}</span></li>)}
+            {getServices(more.serviceSlugs).map((s) => <li key={s.slug}><Link href={s.href}>{s.title}</Link><span>{noBreak(s.text)}</span></li>)}
           </ul>
         </section>
         <section className="block"><h2>Häufige Fragen</h2><FaqGrid items={more.faqs} /></section>

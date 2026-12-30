@@ -55,7 +55,7 @@ export default function HomePage() {
       <section id="about" className="about">
         <div className="wrap">
           <div className="aboutPhoto">
-            <div className="leaf leafUp"><Image src="/images/praxis/wartezimmer-praxis-felsenau.webp" alt={`Wartezimmer der ${SITE.name} in Wald ZH`} fill loading="lazy" sizes="(max-width: 1000px) 92vw, 720px" /></div>
+            <div className="leaf leafUp"><Image src="/images/praxis/arzt-im-gespraech-mit-patientin.webp" alt="Arzt hört einer Patientin im Gespräch zu" fill loading="lazy" sizes="(max-width: 1000px) 92vw, 720px" /></div>
             <i className="stem" aria-hidden="true" />
           </div>
           <div className="aboutText">
@@ -129,14 +129,14 @@ export default function HomePage() {
       </section>
 
       <section className="partner" aria-labelledby="partner-title">
-        <div className="wrap">
-          <Image src="/images/medesthec-logo.webp" alt="Med-Esthec" width={110} height={110} sizes="110px" loading="lazy" />
+        <div className="wrap"><div className="partnerCard">
+          <Image src="/images/medesthec-logo.webp" alt="Med-Esthec" width={132} height={132} sizes="132px" loading="lazy" />
           <div>
             <h2 id="partner-title">Partnerschaft für Ästhetische Medizin</h2>
             <p>Für ästhetische Behandlungen arbeiten wir mit Med-Esthec zusammen.</p>
           </div>
-          <a href="https://www.med-esthec.ch/" target="_blank" rel="noopener noreferrer" className="btn btnOutline">Zu Med-Esthec</a>
-        </div>
+          <a href="https://www.med-esthec.ch/" target="_blank" rel="noopener noreferrer" className="btn">Zu Med-Esthec</a>
+        </div></div>
       </section>
     </main>
   );

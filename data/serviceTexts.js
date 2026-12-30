@@ -3,6 +3,9 @@
    Import this file in server components only. */
 export const SERVICE_TEXTS = {
   "allgemeine-untersuchung": {
+    "h1": "Allgemeine Untersuchung in Wald ZH",
+    "title": "Allgemeine Untersuchung Wald ZH | Praxis Felsenau",
+    "metaDesc": "Allgemeine Untersuchung in Wald ZH: Gespräch, Herz und Lunge, Blutdruck und wenn nötig Laborwerte direkt in der Praxis. Online buchen, nur mit Termin.",
     "sections": [
       {
         "heading": "Was ist das?",
@@ -20,6 +23,25 @@ export const SERVICE_TEXTS = {
         "heading": "Kosten",
         "text": "Die allgemeine Untersuchung ist eine Leistung der Grundversicherung. Sie bezahlen Ihre Franchise und den Selbstbehalt."
       }
+    ],
+    "faqs": [
+      {
+        "q": "Was muss ich zum Termin mitbringen?",
+        "a": "Ihre Versichertenkarte, eine Liste Ihrer Medikamente, Ihren Impfausweis und – falls vorhanden – Berichte oder Laborresultate früherer Ärztinnen und Ärzte."
+      },
+      {
+        "q": "Muss ich nüchtern kommen?",
+        "a": "Nur für einige Laborwerte wie Blutzucker oder Blutfette. Wir sagen Ihnen bei der Terminvereinbarung, ob das für Sie nötig ist."
+      },
+      {
+        "q": "Bezahlt die Krankenkasse die allgemeine Untersuchung?",
+        "a": "Ja, sie ist eine Leistung der Grundversicherung. Sie bezahlen Ihre Franchise und den Selbstbehalt."
+      }
+    ],
+    "relatedSlugs": [
+      "check-ups",
+      "labor",
+      "herzuntersuchung"
     ]
   },
   "akutsprechstunde": {
@@ -70,6 +92,9 @@ export const SERVICE_TEXTS = {
     ]
   },
   "chronische-krankheiten": {
+    "h1": "Chronische Krankheiten: Betreuung in Wald ZH",
+    "title": "Chronische Krankheiten Wald ZH | Praxis Felsenau",
+    "metaDesc": "Bluthochdruck, Diabetes, Asthma oder COPD: Wir kontrollieren Ihre Werte in Wald ZH regelmässig und passen die Behandlung an. Online buchen, nur mit Termin.",
     "sections": [
       {
         "heading": "Was ist das?",
@@ -87,6 +112,25 @@ export const SERVICE_TEXTS = {
         "heading": "Kosten",
         "text": "Die Betreuung chronischer Krankheiten ist eine Leistung der Grundversicherung."
       }
+    ],
+    "faqs": [
+      {
+        "q": "Welche chronischen Krankheiten betreuen Sie?",
+        "a": "Zum Beispiel Bluthochdruck, Diabetes, erhöhte Blutfette, Herzschwäche, Asthma, COPD und Schilddrüsenerkrankungen."
+      },
+      {
+        "q": "Was wird bei der Kontrolle gemessen?",
+        "a": "Je nach Krankheit zum Beispiel Blutdruck, Blutzucker und HbA1c, Blutfette oder Nierenwerte. Wir besprechen auch, wie es Ihnen geht, und halten Ihren Medikamentenplan aktuell."
+      },
+      {
+        "q": "Bezahlt die Krankenkasse die Kontrollen?",
+        "a": "Ja, die Betreuung chronischer Krankheiten ist eine Leistung der Grundversicherung."
+      }
+    ],
+    "relatedSlugs": [
+      "labor",
+      "lungenuntersuchungen",
+      "herzuntersuchung"
     ]
   },
   "therapien": {
@@ -514,6 +558,9 @@ export const SERVICE_TEXTS = {
     ]
   },
   "rezepte-zeugnisse-atteste": {
+    "h1": "Rezepte, Zeugnisse & Atteste in Wald ZH",
+    "title": "Arztzeugnis & Rezept Wald ZH | Praxis Felsenau",
+    "metaDesc": "Rezepte, Arztzeugnisse, ärztliche Berichte und Verordnungen für Physiotherapie oder Spitex in der Praxis Felsenau in Wald ZH. Sprechstunde nur mit Termin.",
     "sections": [
       {
         "heading": "Was ist das?",
@@ -527,6 +574,25 @@ export const SERVICE_TEXTS = {
         "heading": "Kosten",
         "text": "Rezepte und Zeugnisse im Rahmen einer Behandlung laufen über die Grundversicherung. Berichte für Dritte, etwa für Versicherungen, werden je nach Auftrag separat verrechnet."
       }
+    ],
+    "faqs": [
+      {
+        "q": "Kann ich ein Dauerrezept erneuern lassen?",
+        "a": "Ja, nach ärztlicher Kontrolle. Bitte melden Sie sich rechtzeitig, bevor die Packung leer ist."
+      },
+      {
+        "q": "Bekomme ich ein Arztzeugnis ohne Konsultation?",
+        "a": "Nein. Ein Arztzeugnis stellen wir nach einer Konsultation aus, wenn Sie aus gesundheitlichen Gründen nicht arbeiten können."
+      },
+      {
+        "q": "Wer bezahlt einen Bericht für eine Versicherung?",
+        "a": "Berichte für Dritte, etwa für Versicherungen, werden je nach Auftrag separat verrechnet. Rezepte und Zeugnisse im Rahmen einer Behandlung laufen über die Grundversicherung."
+      }
+    ],
+    "relatedSlugs": [
+      "hauseigene-apotheke",
+      "verkehrsmedizin",
+      "ueberweisung-koordination"
     ]
   },
   "hauseigene-apotheke": {
@@ -568,6 +634,9 @@ export const SERVICE_TEXTS = {
     ]
   },
   "ueberweisung-koordination": {
+    "h1": "Überweisung & Koordination in Wald ZH",
+    "title": "Überweisung zum Facharzt | Praxis Felsenau, Wald ZH",
+    "metaDesc": "Überweisung an Fachärztinnen, Fachärzte oder Spitäler: Wir melden Sie an, senden Ihre Unterlagen mit und besprechen die Resultate mit Ihnen in Wald ZH.",
     "sections": [
       {
         "heading": "Was ist das?",
@@ -585,6 +654,25 @@ export const SERVICE_TEXTS = {
         "heading": "Kosten",
         "text": "Die Koordination ist Teil der hausärztlichen Betreuung und wird über die Grundversicherung abgerechnet."
       }
+    ],
+    "faqs": [
+      {
+        "q": "Brauche ich eine Überweisung?",
+        "a": "Mit einem Hausarzt-, HMO- oder Telmed-Modell brauchen Sie für die meisten Fachärztinnen und Fachärzte eine Überweisung. Kommen Sie deshalb zuerst zu uns."
+      },
+      {
+        "q": "Senden Sie meine Unterlagen mit?",
+        "a": "Ja. Wir senden die wichtigen Unterlagen mit, also Vorgeschichte, Medikamente und bisherige Befunde."
+      },
+      {
+        "q": "Wer bespricht die Resultate mit mir?",
+        "a": "Die Berichte kommen zu uns zurück. Wir besprechen sie mit Ihnen und planen die weitere Behandlung."
+      }
+    ],
+    "relatedSlugs": [
+      "roentgenuntersuchung",
+      "chronische-krankheiten",
+      "rezepte-zeugnisse-atteste"
     ]
   }
 };

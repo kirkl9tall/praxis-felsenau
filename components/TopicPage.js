@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SITE } from '@/data/siteData';
-import { getServices, serviceHref } from '@/data/services';
+import { getServices } from '@/data/services';
 import { CLINIC, breadcrumb } from '@/data/clinicSchema';
 import { noBreak } from '@/utils/noBreak';
 import JsonLd from '@/components/JsonLd';
@@ -46,7 +46,7 @@ export default function TopicPage({ text: t, path }) {
         <section className="block">
           <h2>Weitere Leistungen</h2>
           <ul className="linkList" role="list">
-            {getServices(t.relatedSlugs.filter((s) => s !== 'prp-therapie')).map((s) => <li key={s.slug}><Link href={serviceHref(s)}>{s.title}</Link><span>{noBreak(s.text)}</span></li>)}
+            {getServices(t.relatedSlugs.filter((s) => s !== 'prp-therapie')).map((s) => <li key={s.slug}><Link href={s.href}>{s.title}</Link><span>{noBreak(s.text)}</span></li>)}
           </ul>
         </section>
       </div>
