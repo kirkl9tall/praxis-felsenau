@@ -1,8 +1,12 @@
+import { Gloock } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '@/data/siteData';
 import ContactActions from '@/components/ContactActions';
 import WeekFern from '@/components/WeekFern';
+
+/* Only for the name of the practice; loaded on the homepage only, from our own domain */
+const nameFont = Gloock({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 /* The fern of the logo, grown from what the practice has in the house. Every pair on the stem is one
    service: its photo on one side, its name on the other. Positions are in styles/sections.css. */
@@ -17,7 +21,7 @@ export default function HeroSection() {
     <section id="hero" className="hero">
       <div className="wrap heroInner">
         <div className="heroText">
-          <h1>{SITE.name}<span className="srOnly"> – </span><span className="heroSub">Ihre Hausarztpraxis in Wald ZH</span></h1>
+          <h1 className={nameFont.className}>{SITE.name}<span className="srOnly"> – </span><span className="heroSub">Ihre Hausarztpraxis in Wald ZH</span></h1>
           <p>In der {SITE.name} in Wald ZH betreuen wir Patientinnen und Patienten jeden Alters persönlich und langfristig. Praxislabor, EKG und Praxisapotheke sind im Haus. Neue Patientinnen und Patienten sind willkommen. Sprechstunde nur mit Termin.</p>
           <ContactActions />
           <WeekFern note={false} />

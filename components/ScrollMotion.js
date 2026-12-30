@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
    Everything is visible without this script: it only hides what is still below the screen, and it
    does nothing for visitors who asked for less motion. The Longevity section is moved from here; its
    own files stay untouched. */
-const STEM = '.stem';
+const STEM = '.stem, .groupLine';
 const LEAF = '.aboutPhoto .leaf, .weekFern i';
 const PHOTO = '.tilePhoto, .teamPhoto, .doctorPhoto';
 /* The group card opens, then its services are dealt out from it */

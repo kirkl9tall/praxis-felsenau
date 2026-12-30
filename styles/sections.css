@@ -4,7 +4,8 @@
 .hero { overflow: clip; background: linear-gradient(180deg, #fff, var(--mist)); }
 .heroInner { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: clamp(28px, 3vw, 64px); align-items: center; padding-block: clamp(28px, 3vw, 52px) clamp(36px, 4vw, 68px); }
 .hero h1 { font-size: clamp(2.5rem, 1rem + 4.2vw, 5rem); }
-.heroSub { display: block; margin-top: 14px; font-size: clamp(1.25rem, 1rem + .85vw, 1.75rem); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.hero h1 { font-size: clamp(min(2.9rem, 12.2vw), 1.5rem + 4.1vw, 5.4rem); font-weight: 400; line-height: 1; letter-spacing: -.015em; }
+.heroSub { display: block; margin-top: 16px; font-size: clamp(min(1.45rem, 6.2vw), 1.05rem + 1.25vw, 2.2rem); line-height: 1.2; letter-spacing: 0; color: var(--slate); }
 .heroText > p { max-width: 54ch; margin: 22px 0 28px; font-size: 1.125rem; }
 .hero .weekFern { margin-top: 34px; }
 .heroText { animation: rise .8s var(--ease); }
@@ -66,7 +67,9 @@
 .sectionHead p { max-width: 68ch; font-size: 1.125rem; }
 .services .btn { margin-top: clamp(32px, 4vw, 56px); }
 
-.serviceGroups { display: grid; gap: clamp(26px, 2.6vw, 40px); }
+.serviceGroups { display: grid; gap: clamp(32px, 3.4vw, 52px); }
+/* The line between two groups: gold above the name of the group, then grey */
+.groupLine { grid-column: 1 / -1; height: 3px; margin-bottom: calc(clamp(32px, 3.4vw, 52px) - var(--gap)); border-radius: 3px; background: var(--fern) 0 0 / clamp(210px, 19vw, 270px) 100% no-repeat, linear-gradient(#c2cfd8, #c2cfd8) 0 50% / 100% 1px no-repeat; }
 .serviceGroup { --gap: 10px; display: grid; grid-template-columns: clamp(210px, 19vw, 270px) minmax(0, 1fr); gap: var(--gap); }
 .groupTitle { position: relative; z-index: 1; display: flex; align-items: flex-end; padding: 54px 22px 20px; border-radius: 18px; background: var(--ink); color: #fff; font-size: clamp(1.25rem, .9rem + .7vw, 1.6rem); font-weight: 750; hyphens: manual; }
 .groupTitle::before { content: ""; position: absolute; left: 22px; top: 24px; width: 48px; height: 4px; border-radius: 4px; background: var(--fern); }
@@ -94,13 +97,16 @@
   .serviceMore { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .3s; }
   /* The text has its final width from the start, so its lines do not jump while the card opens */
   .serviceMore p { overflow: hidden; width: calc((100cqw - (var(--n) - 1) * var(--gap)) * var(--open) / (var(--n) - 1 + var(--open)) - 34px); min-height: 0; margin: 0; }
-  .service:is(:hover, :has(a:focus-visible)),
+  .serviceRow:not(:has(a:focus-visible)) .service:hover,
+  .service:has(a:focus-visible),
   .serviceRow:not(:has(.service:hover, a:focus-visible)):first-child .service:first-child,
   .serviceRow:not(:has(.service:hover, a:focus-visible)):not(:first-child) .service:last-child { flex-grow: var(--open); }
-  .service:is(:hover, :has(a:focus-visible)) .serviceMore,
+  .serviceRow:not(:has(a:focus-visible)) .service:hover .serviceMore,
+  .service:has(a:focus-visible) .serviceMore,
   .serviceRow:not(:has(.service:hover, a:focus-visible)):first-child .service:first-child .serviceMore,
   .serviceRow:not(:has(.service:hover, a:focus-visible)):not(:first-child) .service:last-child .serviceMore { grid-template-rows: 1fr; opacity: 1; }
-  .service:is(:hover, :has(a:focus-visible)) .servicePic img { transform: scale(1.05); }
+  .serviceRow:not(:has(a:focus-visible)) .service:hover .servicePic img,
+  .service:has(a:focus-visible) .servicePic img { transform: scale(1.05); }
 }
 @media (max-width: 1240px) { .serviceText > :first-child { font-size: .9375rem; } }
 /* A service alone in its group: photo beside the text */
@@ -294,6 +300,7 @@
 /* Smaller screens: name of the group on top, small cards below it */
 @media (max-width: 1100px) {
   .serviceGroup { grid-template-columns: minmax(0, 1fr); }
+  .groupLine { background-size: 96px 100%, 100% 1px; }
   .groupTitle { padding: 40px 20px 16px; }
   .groupTitle::before { left: 20px; top: 20px; }
   .service { height: auto; }

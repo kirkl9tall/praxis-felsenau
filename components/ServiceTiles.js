@@ -18,8 +18,9 @@ export default function ServiceTiles({ level = 3 }) {
   const Title = `h${level + 1}`;
   return (
     <div className="serviceGroups">
-      {SERVICE_GROUPS.map((group) => (
+      {SERVICE_GROUPS.map((group, i) => (
         <section key={group.title} className="serviceGroup">
+          {i > 0 && <i className="groupLine" aria-hidden="true" />}
           <Group className="groupTitle">{group.title}</Group>
           <div className="serviceRows">
             {rows(group.services).map((row) => (
