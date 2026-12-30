@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { GROUP_TEAM } from '@/data/groupTeam';
+import { TEAM_UNCONFIRMED } from '@/data/team';
 
 /* The doctors of the other Praxen Jerumed, below the doctors of this practice */
 export default function GroupTeam({ Heading = 'h2' }) {
@@ -18,6 +20,26 @@ export default function GroupTeam({ Heading = 'h2' }) {
               <span>{d.role}</span>
               <span>Sprachen: {d.languages}</span>
               <span><strong>Sprechstunde in: {d.places}</strong></span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* Colleagues in Wald whose title is not confirmed yet: name and initials only */
+export function LocalTeam({ Heading = 'h2' }) {
+  return (
+    <div className="groupTeam">
+      <div className="groupTeamHead"><Heading>Weitere Mitglieder des Teams</Heading></div>
+      <ul className="groupTeamList" role="list">
+        {TEAM_UNCONFIRMED.map((d) => (
+          <li key={d.slug}>
+            <span className="groupTeamInitials" aria-hidden="true">{d.initials}</span>
+            <p>
+              <Link href={`/aerzte/${d.slug}`}>{d.name}</Link>
+              <span><strong>Praxis Felsenau, Wald ZH</strong></span>
             </p>
           </li>
         ))}
