@@ -1,259 +1,143 @@
-import { SITE, FEATURES } from '@/data/siteData';
 import Image from 'next/image';
-import {
-  PhoneIcon, MailIcon, MapPinIcon, ClockIcon, CalendarIcon,
-  ArrowRightIcon, FacebookIcon, InstagramIcon, GoogleIcon, TwitterIcon,
-} from '@/components/Icons';
-import FadeIn from '@/components/FadeIn';
-import Stethoscope from 'lucide-react/dist/esm/icons/stethoscope.mjs';
-import Microscope from 'lucide-react/dist/esm/icons/microscope.mjs';
-import Pill from 'lucide-react/dist/esm/icons/pill.mjs';
-import ShieldCheck from 'lucide-react/dist/esm/icons/shield-check.mjs';
-
-/* ── Page-Level Metadata for Bingbot & Search Engines ── */
-export const metadata = {
-  title: "Praxis Felsenau – Hausarzt & Familienpraxis Wald ZH | Neue Patienten willkommen",
-  description:
-    "Ihre moderne Hausarztpraxis an der Rosenthalstrasse 7a in 8636 Wald ZH: Grundversorgung, internes Labor, EKG, Infusionstherapien & eigene Apotheke. Jetzt online buchen!",
-  alternates: {
-    canonical: "https://praxis-felsenau.ch",
-  },
-};
-
-/* ── Client Component Islands ── */
-import Navbar from '@/components/Navbar';
+import Link from 'next/link';
+import { SITE } from '@/data/siteData';
+import { SERVICES_INTRO } from '@/data/services';
+import { ARTICLES } from '@/data/articles';
+import { HOME_FAQ, homeAnswer } from '@/data/homeFaq';
+import { TEAM } from '@/data/team';
+import { CLINIC_FULL, CLINIC_ID } from '@/data/clinicSchema';
+import { pageMeta } from '@/data/pageMeta';
+import JsonLd from '@/components/JsonLd';
 import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import ServicesSection from '@/components/ServicesSection';
-import NaturmedizinSection from '@/components/NaturmedizinSection';
-import TeamSection from '@/components/TeamSection';
-import FaqSection from '@/components/FaqSection';
-import ContactSection from '@/components/ContactSection';
-import FooterClient from '@/components/FooterClient';
+import ServiceTiles from '@/components/ServiceTiles';
+import ArticleTile from '@/components/ArticleTile';
+import LongevityIsland from '@/components/LongevityIsland';
+import FaqGrid from '@/components/FaqGrid';
+import ContactGrid from '@/components/ContactGrid';
+import ContactActions from '@/components/ContactActions';
 
-/* ── Handcrafted Clinical Icons for SEO Hub ── */
-function AcuteCareIcon({ size = 26 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="var(--teal-dark)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      <path d="M8 12h2l1.5-3.5 2 7 1.5-3.5h2" stroke="var(--accent-green)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+export const metadata = pageMeta({
+  title: `${SITE.name} | Ihre Hausarztpraxis in Wald ZH`,
+  description: `${SITE.name}, Ihre Hausarztpraxis in Wald ZH: Hausarztmedizin, Praxislabor, EKG und Praxisapotheke. Neue Patienten willkommen, nur mit Termin.`,
+  path: '',
+});
 
-function LocationTransitIcon({ size = 26 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="var(--teal-dark)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-      <circle cx="12" cy="10" r="3.2" fill="var(--teal-pale)" stroke="var(--teal-mid)" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function DiagnostikIcon({ size = 26 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="var(--teal-dark)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" />
-    </svg>
-  );
-}
-
-function MultilingualTeamIcon({ size = 26 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="var(--teal-dark)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      <path d="M19 8v5M21.5 10.5h-5" stroke="var(--accent-green)" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-/* ── Section Title ── */
-function SectionTitle({ sub, title, light, green }) {
-  return (
-    <div className="sectionTitle">
-      <p className={`sectionSub ${light ? 'sectionSubLight' : ''} ${green ? 'sectionSubGreen' : ''}`}>{sub}</p>
-      <h2 className={`sectionH2 ${light ? 'sectionH2Light' : ''} ${green ? 'sectionH2Green' : ''}`}>{title}</h2>
-      <div className={`sectionLine ${green ? 'sectionLineGreen' : ''}`} />
-    </div>
-  );
-}
-
-const FEATURE_ICONS = {
-  diagnostik: Stethoscope,
-  labor: Microscope,
-  apotheke: Pill,
-  praevention: ShieldCheck,
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'de-CH',
+  publisher: { '@id': CLINIC_ID },
 };
 
-/* ══════════ MAIN PAGE (Server Component) ══════════ */
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/#faq`,
+  mainEntity: HOME_FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
 export default function HomePage() {
   return (
-    <>
-      {/* ══════════ TOP BAR (Server-rendered) ══════════ */}
-      <div className="topBar" role="banner">
-        <div className="topBarInner">
-          <div className="topBarLeft">
-            <span className="topBarItem"><ClockIcon size={16} /> {SITE.hours}</span>
-            <span className="topBarItem"><MapPinIcon size={16} /> {SITE.address}</span>
-          </div>
-          <div className="topBarSocial">
-            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Besuchen Sie uns auf Facebook"><FacebookIcon size={16} /></a>
-            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Besuchen Sie uns auf Instagram"><InstagramIcon size={16} /></a>
-            <a href={SITE.twitter || "https://twitter.com"} target="_blank" rel="noopener noreferrer" aria-label="Besuchen Sie uns auf Twitter"><TwitterIcon size={16} /></a>
-            <a href={SITE.googleReview} target="_blank" rel="noopener noreferrer" aria-label="Besuchen Sie uns auf Google"><GoogleIcon size={16} /></a>
-          </div>
-        </div>
-      </div>
+    <main id="main" tabIndex={-1}>
+      <JsonLd data={CLINIC_FULL} />
+      <JsonLd data={websiteSchema} />
+      <JsonLd data={faqSchema} />
 
-      {/* ══════════ NAVBAR (Client Island) ══════════ */}
-      <Navbar />
-
-      <main role="main">
-
-      {/* ══════════ HERO (Client Island) ══════════ */}
       <HeroSection />
 
-      {/* ══════════ FEATURES (Server-rendered with FadeIn islands) ══════════ */}
-      <section className="features">
-        <div className="featuresInner">
-          <div className="featuresGrid">
-            {FEATURES.map((f, i) => {
-              const IconComponent = FEATURE_ICONS[f.iconKey];
-              return (
-                <FadeIn key={i} delay={i * 0.1}>
-                  <div className="featureCard">
-                    <div className="featureEmoji" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', width: 52, height: 52, borderRadius: '50%', background: 'var(--teal-pale)' }}>
-                      {IconComponent ? <IconComponent size={24} color="var(--teal-dark)" strokeWidth={2} /> : null}
-                    </div>
-                    <div className="featureLabel">{f.label}</div>
-                    <div className="featureSub">{f.sub}</div>
-                    {f.desc && <div className="featureDesc">{f.desc}</div>}
-                  </div>
-                </FadeIn>
-              );
-            })}
+      <section id="about" className="about">
+        <div className="wrap">
+          <div className="aboutPhoto">
+            <div className="leaf leafUp"><Image src="/images/praxis/arzt-im-gespraech-mit-patientin.webp" alt="Arzt hört einer Patientin im Gespräch zu" fill loading="lazy" sizes="(max-width: 1000px) 92vw, 720px" /></div>
+            <i className="stem" aria-hidden="true" />
+          </div>
+          <div className="aboutText">
+            <h2>Hausarztmedizin für Wald ZH und das Zürcher Oberland</h2>
+            <p>An der {SITE.addressStreet} finden Sie hausärztliche Betreuung, Praxislabor und Praxisapotheke unter einem Dach. Die Praxis liegt etwa 5 Gehminuten vom Bahnhof Wald und hat eigene Parkplätze.</p>
+            <dl className="aboutFacts">
+              <div><dt>Neue Patientinnen und Patienten</dt><dd>Wir nehmen neue Patientinnen und Patienten auf. Haben Sie ein Hausarzt-, HMO- oder Telmed-Modell, prüfen Sie bitte vor dem ersten Termin, ob unsere Praxis auf der Liste Ihrer Krankenkasse steht.</dd></div>
+              <div><dt>Apotheke und Labor</dt><dd>Verordnete Medikamente und viele Laborresultate erhalten Sie direkt in der Praxis.</dd></div>
+              <div><dt>Sprachen</dt><dd>{homeAnswer('Welche Sprachen sprechen Sie?')}</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* ══════════ ABOUT (Client Island) ══════════ */}
-      <AboutSection />
+      <section id="services" className="services" aria-labelledby="services-title">
+        <div className="wrap">
+          <div className="sectionHead">
+            <h2 id="services-title">Unsere Leistungen</h2>
+            <p>{SERVICES_INTRO}</p>
+          </div>
+          <ServiceTiles />
+          <Link href="/leistungen" className="btn btnOutline">Alle Leistungen im Detail</Link>
+        </div>
+      </section>
 
-      {/* ══════════ AERZTEZENTRUM & REGION WALD ZH (SEO HUB) ══════════ */}
-      <section id="aerztezentrum" className="seoHub">
-        <div className="seoHubInner">
-          <SectionTitle sub="Medizinisches Zentrum & Grundversorgung" title="Ihre Hausarztpraxis &amp; Familienpraxis in Wald ZH" />
-          <p style={{ textAlign: 'center', fontSize: 16, lineHeight: 1.8, color: 'var(--text-light)', maxWidth: 840, margin: '-24px auto 40px' }}>
-            Als persönliche Hausarztpraxis an der Rosenthalstrasse 7a bieten wir umfassende hausärztliche Grundversorgung, Ultraschalldiagnostik, internes Labor und eine hauseigene Praxisapotheke für Patientinnen und Patienten aus Wald ZH, Laupen, Rüti ZH, Hinwil, Eschenbach und der gesamten Region Zürcher Oberland.
-          </p>
-          <div className="seoGrid">
-            <FadeIn delay={0.05} className="seoFadeWrapper" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-              <div className="seoCard">
-                <div className="seoCardIcon"><AcuteCareIcon /></div>
-                <h3>Hausärztliche Grundversorgung &amp; Schnelle Termine</h3>
-                <p>
-                  Bei akuten Beschwerden, Schmerzen oder Infekten bemühen wir uns stets um zeitnahe Termine und eine sorgfältige Erstversorgung für Patientinnen und Patienten aus Wald ZH, Laupen, Rüti und Umgebung.
-                </p>
-              </div>
-            </FadeIn>
+      <LongevityIsland />
 
-            <FadeIn delay={0.1} className="seoFadeWrapper" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-              <div className="seoCard">
-                <div className="seoCardIcon"><DiagnostikIcon /></div>
-                <h3>Eisentherapie &amp; Vitalstoff-Infusionen</h3>
-                <p>
-                  Gezielte Abklärung und ärztlich überwachte Infusionstherapien (Eiseninfusionen, Vitalstoffe) bei chronischer Erschöpfung und Mangelzuständen direkt in der Praxis in Wald ZH.
-                </p>
-              </div>
-            </FadeIn>
+      <section id="team" className="team" aria-labelledby="team-title">
+        <div className="wrap">
+          <div className="sectionHead">
+            <h2 id="team-title">Ihre Ärzte in Wald ZH</h2>
+            <Link href="/team" className="textLink">Unser Team kennenlernen</Link>
+          </div>
+          <ul className="teamPair" role="list">
+            {TEAM.map((d) => (
+              <li key={d.slug}>
+                <div className="teamPhoto"><Image src={d.photo} alt={d.name} fill loading="lazy" sizes="(max-width: 1000px) 50vw, 400px" /></div>
+                <div className="teamText">
+                  <h3><Link href={`/aerzte/${d.slug}`}>{d.name}</Link></h3>
+                  <p>{d.role}</p>
+                  <p>{d.languages}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            <FadeIn delay={0.15} className="seoFadeWrapper" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-              <div className="seoCard">
-                <div className="seoCardIcon"><MultilingualTeamIcon /></div>
-                <h3>Mehrsprachiges Team &amp; Neue Patienten</h3>
-                <p>
-                  Wir nehmen jederzeit neue Patientinnen und Patienten aller Krankenkassenmodelle auf (HMO, Hausarzt, freie Wahl). Unser Team berät Sie auf Deutsch, Englisch (English speaking doctor), Spanisch (médico español), Arabisch und Französisch.
-                </p>
-              </div>
-            </FadeIn>
+      <section className="homeBlog" aria-labelledby="home-blog-title">
+        <div className="wrap">
+          <div className="sectionHead">
+            <h2 id="home-blog-title">Aus unserem Ratgeber</h2>
+            <Link href="/ratgeber" className="textLink">Alle Beiträge lesen</Link>
+          </div>
+          <div className="tiles">
+            {ARTICLES.slice(0, 3).map((a) => <ArticleTile key={a.slug} article={a} Heading="h3" />)}
           </div>
         </div>
       </section>
 
-      {/* ══════════ SERVICES (Client Island) ══════════ */}
-      <ServicesSection />
-
-      {/* ══════════ NATURMEDIZIN (Client Island) ══════════ */}
-      <NaturmedizinSection />
-
-      {/* ══════════ MED-ESTHEC BANNER (Server-rendered) ══════════ */}
-      <section className="medEsthec">
-        <div className="medEsthecInner">
-          <FadeIn className="medEsthecContent">
-            <div className="medEsthecLogoWrap">
-              <Image
-                src="/images/medesthec-logo.webp"
-                alt="Med-Esthec – Ästhetische Medizin in Wald ZH"
-                className="medEsthecLogo"
-                width={400}
-                height={120}
-                sizes="(max-width: 768px) 100vw, 400px"
-              />
-            </div>
-            <div className="medEsthecText">
-              <p className="medEsthecSub">Auch in unserer Praxis</p>
-              <h2 className="medEsthecTitle">Ästhetische Medizin</h2>
-              <p className="medEsthecDesc">
-                Hautverjüngung, Faltenbehandlung, PRP-Therapie und mehr — professionelle ästhetische Behandlungen direkt in unserer Praxis in Wald ZH.
-              </p>
-              <a href="https://www.med-esthec.ch" target="_blank" rel="noopener noreferrer" className="btn btnMedEsthec">
-                Mehr über Med-Esthec erfahren <ArrowRightIcon />
-              </a>
-            </div>
-          </FadeIn>
+      <section id="faq" className="faq" aria-labelledby="faq-title">
+        <div className="wrap">
+          <h2 id="faq-title">Häufige Fragen</h2>
+          <FaqGrid items={HOME_FAQ} />
+          <ContactActions />
         </div>
       </section>
 
-      {/* ══════════ PREVENTION (Server-rendered) ══════════ */}
-      <section className="prevention">
-        <div className="preventionDots" />
-        <div className="preventionInner">
-          <FadeIn>
-            <div className="sectionTitle">
-              <p className="sectionSub sectionSubLight">Prävention &amp; Pflege</p>
-              <h2 className="sectionH2 sectionH2Light">Prävention ist der Schlüssel zu einem gesunden Leben</h2>
-              <div className="sectionLine" />
-            </div>
-            <p>Wir beraten Sie zu Ernährung, Bewegung, Stressbewältigung und Krankheitsfrüherkennung. Durch gezielte Prävention helfen wir Ihnen, Risiken frühzeitig zu erkennen.</p>
-            <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btnGreenDark" style={{ fontSize: 16, padding: '16px 36px' }}><CalendarIcon /> Jetzt Termin vereinbaren</a>
-          </FadeIn>
-        </div>
+      <section id="contact" className="contact" aria-labelledby="contact-title">
+        <div className="wrap"><ContactGrid title="So erreichen Sie uns" titleId="contact-title" /></div>
       </section>
 
-      {/* ══════════ FAQ SECTION (Client Island) ══════════ */}
-      <FaqSection />
-
-      {/* ══════════ TEAM (Client Island) ══════════ */}
-      <TeamSection />
-
-      {/* ══════════ CONTACT (Client Island) ══════════ */}
-      <ContactSection />
-
-      {/* ══════════ HOURS STRIP (Server-rendered) ══════════ */}
-      <section className="hoursStrip">
-        <div className="hoursInner">
-          <div className="hoursText"><ClockIcon /><strong>Öffnungszeiten:</strong><span>{SITE.hours}</span></div>
-          <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btnWhite" style={{ padding: '10px 28px', fontSize: 14 }}>Jetzt Termin buchen</a>
-        </div>
+      <section className="partner" aria-labelledby="partner-title">
+        <div className="wrap"><div className="partnerCard">
+          <Image src="/images/medesthec-logo.webp" alt="Med-Esthec" width={132} height={132} sizes="132px" loading="lazy" />
+          <div>
+            <h2 id="partner-title">Partnerschaft für Ästhetische Medizin</h2>
+            <p>Für ästhetische Behandlungen arbeiten wir mit Med-Esthec zusammen.</p>
+          </div>
+          <a href="https://www.med-esthec.ch/" target="_blank" rel="noopener noreferrer" className="btn">Zu Med-Esthec</a>
+        </div></div>
       </section>
-
-      </main>
-
-      {/* ══════════ FOOTER (Client Island) ══════════ */}
-      <FooterClient />
-    </>
+    </main>
   );
 }

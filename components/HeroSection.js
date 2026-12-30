@@ -1,36 +1,44 @@
-import dynamic from 'next/dynamic';
+import { Gloock } from 'next/font/google';
+import Image from 'next/image';
+import Link from 'next/link';
 import { SITE } from '@/data/siteData';
-import { PhoneIcon, CalendarIcon } from '@/components/Icons';
+import ContactActions from '@/components/ContactActions';
+import WeekFern from '@/components/WeekFern';
 
-const MedicalHero = dynamic(() => import('@/components/MedicalHero'), {
-  ssr: false,
-});
+/* Only for the name of the practice; loaded on the homepage only, from our own domain */
+const nameFont = Gloock({ weight: '400', subsets: ['latin'], display: 'swap' });
+
+/* The fern of the logo, grown from what the practice has in the house. Every pair on the stem is one
+   service: its photo on one side, its name on the other. Positions are in styles/sections.css. */
+const PAIRS = [
+  { key: 'A', href: '/leistungen/labor', label: 'Praxislabor', img: '/images/services/labor-blutproben.webp', photo: 'leafUp', name: 'leafDown' },
+  { key: 'B', href: '/leistungen/herzuntersuchung', label: 'EKG', img: '/images/services/ekg-elektroden.webp', photo: 'leafDown', name: 'leafUp' },
+  { key: 'C', href: '/leistungen/hauseigene-apotheke', label: 'Praxisapotheke', img: '/images/services/praxisapotheke-medikamente.webp', photo: 'leafUp', name: 'leafDown' },
+];
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="hero" style={{ minHeight: '100vh', padding: 0, overflow: 'hidden' }}>
-      <div className="heroOrb1" /><div className="heroOrb2" /><div className="heroDots" />
-      <div className="heroInnerFlex">
-        {/* Text */}
-        <div className="heroContent">
-          <div className="heroBadgesContainer">
-            <div className="heroBadge"><span className="heroBadgeDot heroBadgeDotGreen" />NEUE PATIENTEN WILLKOMMEN – ALLE KRANKENKASSENMODELLE</div>
-            <div className="heroBadge heroBadgeOrange"><span className="heroBadgeDot heroBadgeDotOrange" />HAUSÄRZTLICHE BETREUUNG &amp; PRAXISAPOTHEKE</div>
-            <div className="heroBadge heroBadgeBlue"><span className="heroBadgeDot heroBadgeDotBlue" />ROSENTHALSTRASSE 7A, 8636 WALD ZH</div>
-          </div>
-          <h1 className="heroTitle">Ihre Hausarztpraxis &amp; Familienpraxis<br className="hideOnMobile" />in <span className="heroTitleAccent">Wald ZH</span></h1>
-          <p className="heroDesc">Ihre persönliche Hausarztpraxis an der Rosenthalstrasse 7a in 8636 Wald ZH. Umfassende allgemeinmedizinische Versorgung für die ganze Familie, Ultraschalldiagnostik, Praxislabor und eine hauseigene Praxisapotheke. Neue Patientinnen und Patienten sind herzlich willkommen.</p>
-          <div className="heroBtns">
-            <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btnPrimary heroBtnBook"><CalendarIcon /> Online Termin Buchen</a>
-            <a href={`tel:${SITE.phoneTel}`} className="btn btnSecondary heroBtnCall"><PhoneIcon /> {SITE.phone} Anrufen</a>
-          </div>
-          <div className="heroLangText">
-            Wir sprechen: 🇩🇪 Deutsch | 🇬🇧 English | 🇪🇸 Español | 🇫🇷 Français | 🇸🇦 Arabisch
-          </div>
+    <section id="hero" className="hero">
+      <div className="wrap heroInner">
+        <div className="heroText">
+          <h1 className={nameFont.className}>{SITE.name}<span className="srOnly"> – </span><span className="heroSub">Ihre Hausarztpraxis in Wald ZH</span></h1>
+          <p>In der {SITE.name} in Wald ZH betreuen wir Patientinnen und Patienten jeden Alters persönlich und langfristig. Praxislabor, EKG und Praxisapotheke sind im Haus. Neue Patientinnen und Patienten sind willkommen. Sprechstunde nur mit Termin.</p>
+          <ContactActions />
+          <WeekFern note={false} />
         </div>
-        {/* Radial tree – dynamically loaded, hidden on mobile via CSS .heroVisual rule */}
-        <div className="heroVisual">
-          <MedicalHero />
+
+        <div className="frondHero">
+          <svg className="heroStem" viewBox="0 110 800 620" aria-hidden="true">
+            <defs><linearGradient id="stem" x1="0" x2="1"><stop stopColor="#ffc723" /><stop offset="1" stopColor="#f5822a" /></linearGradient></defs>
+            <path pathLength="1" d="M6 526C130 506 400 440 550 370C650 324 730 286 794 238" fill="none" stroke="url(#stem)" strokeWidth="9" strokeLinecap="round" />
+          </svg>
+          {PAIRS.map((p) => (
+            <div key={p.key} className={`pair pair${p.key}`}>
+              <div className={`leaf ${p.photo}`}><Image src={p.img} alt="" fill priority sizes="(max-width: 700px) 28vw, 240px" /></div>
+              <Link href={p.href} className={`leaf leafName ${p.name}`}>{p.label}</Link>
+            </div>
+          ))}
+          {[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className={`bud bud${n}`} aria-hidden="true" />)}
         </div>
       </div>
     </section>

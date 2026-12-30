@@ -1,131 +1,56 @@
 import '@/styles/globals.css';
 import '@/styles/components.css';
-import JsonLd from '@/components/JsonLd';
+import '@/styles/sections.css';
+import { Red_Hat_Display, Red_Hat_Text } from 'next/font/google';
+import { SITE } from '@/data/siteData';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
+import ScrollMotion from '@/components/ScrollMotion';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
-import Script from 'next/script';
-import { Playfair_Display, Source_Sans_3 } from 'next/font/google';
 
-/* ── Viewport (Next.js 14+ best practice: separate export) ── */
-export const viewport = {
-  themeColor: '#FFC107',
-  width: 'device-width',
-  initialScale: 1,
-};
+/* The fonts are served from our own domain */
+const display = Red_Hat_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const text = Red_Hat_Text({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
 
-/* ── Global Metadata ── */
+/* Title, description, canonical and share data come from each page (data/pageMeta.js) */
 export const metadata = {
-  title: "Praxis Felsenau – Hausarztpraxis in Wald ZH | Neue Patienten willkommen",
-  description:
-    "Ihre Hausarztpraxis an der Rosenthalstrasse 7a in 8636 Wald ZH: umfassende Grundversorgung für die Familie, Ultraschall, Labor & eigene Praxisapotheke. Jetzt Termin vereinbaren!",
-  keywords: [
-    "Hausarzt Wald ZH",
-    "Arztpraxis Wald",
-    "Hausarztpraxis Wald ZH",
-    "Familienpraxis Wald",
-    "Hausarzt Rüti ZH",
-    "Hausarzt Laupen",
-    "Hausarzt Hinwil",
-    "Allgemeinmedizin 8636",
-    "Eiseninfusion Wald",
-    "Dr. Saskia Rodriguez",
-    "Dr. Awad Abuawad",
-    "Dr. Fedi Farah",
-    "Dr. Mariem",
-  ],
-  metadataBase: new URL("https://praxis-felsenau.ch"),
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(SITE.url),
+  title: SITE.name,
+  twitter: { card: 'summary_large_image' },
+  // The files are in public/. Keep them out of app/: the same name in both places answers with an error.
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  openGraph: {
-    title: "Praxis Felsenau – Hausarztpraxis in Wald ZH | Neue Patienten willkommen",
-    description: "Ihre Hausarztpraxis an der Rosenthalstrasse 7a in 8636 Wald ZH: umfassende Grundversorgung für die Familie, Ultraschall, Labor & eigene Praxisapotheke. Jetzt Termin vereinbaren!",
-    url: 'https://praxis-felsenau.ch',
-    siteName: 'Praxis Felsenau',
-    locale: 'de_CH',
-    type: 'website',
-    images: [
-      {
-        url: '/images/og-image.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Hausarztpraxis Felsenau – Moderne Arztpraxis an der Rosenthalstrasse 7a, 8636 Wald ZH',
-        type: 'image/webp',
-      },
-    ],
-  },
-
-  /* ── Twitter Card ── */
-  twitter: {
-    card: 'summary_large_image',
-    title: "Praxis Felsenau – Hausarztpraxis in Wald ZH | Neue Patienten willkommen",
-    description: "Ihre Hausarztpraxis an der Rosenthalstrasse 7a in 8636 Wald ZH: umfassende Grundversorgung für die Familie, Ultraschall, Labor & eigene Praxisapotheke.",
-    images: ['/images/og-image.webp'],
-  },
-
-  /* ── Robots ── */
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
-
-  /* ── Verification ── */
-  verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || 'google1a8f8be97d02c726',
-  },
-
-  /* ── Additional Meta Tags for Local SEO ── */
-  other: {
-    'geo.region': 'CH-ZH',
-    'geo.placename': 'Wald ZH',
-    'geo.position': '47.2750;8.9180',
-    'ICBM': '47.2750, 8.9180',
-    'revisit-after': '7 days',
-    'content-language': 'de-CH',
-  },
-
-  /* ── Category ── */
-  category: 'medical',
-
-  /* ── Creator ── */
-  creator: 'Jerumed Nexus GmbH',
-  publisher: 'Hausarztpraxis Felsenau',
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || 'google1a8f8be97d02c726' },
+  other: { 'geo.region': 'CH-ZH', 'geo.placename': 'Wald ZH' },
 };
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair-display',
-  display: 'swap',
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ['latin'],
-  variable: '--font-source-sans-3',
-  display: 'swap',
-});
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#1c2b36',
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="de-CH" className={`${playfair.variable} ${sourceSans.variable}`}>
+    <html lang="de-CH" className={`${display.variable} ${text.variable}`}>
       <body>
+        <a href="#main" className="skipLink">Zum Inhalt springen</a>
         <AnalyticsTracker />
-        <JsonLd />
+        <ScrollMotion />
+        <SiteHeader />
         {children}
+        <SiteFooter />
         <StickyMobileCTA />
       </body>
     </html>

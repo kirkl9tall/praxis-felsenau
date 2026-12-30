@@ -1,45 +1,16 @@
 import { SITE } from '@/data/siteData';
+import { pageMeta } from '@/data/pageMeta';
+import LegalPage from '@/components/LegalPage';
 
-export const metadata = {
-  title: 'Datenschutzerklärung | Praxis Felsenau Wald ZH',
-  description:
-    'Datenschutzerklärung der Praxis Felsenau in Wald ZH – Informationen zum Schutz Ihrer persönlichen Daten gemäss dem schweizerischen Datenschutzgesetz (DSG).',
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: 'https://praxis-felsenau.ch/datenschutz',
-  },
-};
+export const metadata = pageMeta({
+  title: `Datenschutz | ${SITE.name}, Wald ZH`,
+  description: `Datenschutzerklärung der ${SITE.name} in Wald ZH: Informationen zum Schutz Ihrer persönlichen Daten gemäss dem schweizerischen Datenschutzgesetz (DSG).`,
+  path: '/datenschutz',
+});
 
-export default function Datenschutz() {
+export default function Page() {
   return (
-    <div className="legalPage">
-      <style>{`
-        .legalPage { font-family: var(--f-body); color: var(--text); background: var(--warm-white); min-height: 100vh; }
-        .legalHero { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); padding: clamp(36px, 6vw, 48px) clamp(16px, 4vw, 24px) clamp(32px, 5vw, 44px); text-align: center; }
-        .legalHero h1 { font-family: var(--f-head); font-size: clamp(24px, 4.5vw, 40px); font-weight: 700; color: white; margin-bottom: 8px; }
-        .legalHero p { color: rgba(255,255,255,.6); font-size: clamp(13px, 2vw, 15px); }
-        .legalBack { display: inline-flex; align-items: center; gap: 6px; color: var(--teal-light); font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 20px; transition: opacity .2s; }
-        .legalBack:hover { opacity: .7; }
-        .legalBody { max-width: 760px; margin: 0 auto; padding: clamp(32px, 5vw, 48px) clamp(16px, 4vw, 24px) clamp(48px, 8vw, 80px); }
-        .legalBody h2 { font-family: var(--f-head); font-size: clamp(19px, 3vw, 22px); font-weight: 700; color: var(--navy); margin: 36px 0 14px; }
-        .legalBody h2:first-child { margin-top: 0; }
-        .legalBody h3 { font-family: var(--f-head); font-size: clamp(15.5px, 2.5vw, 17px); font-weight: 600; color: var(--navy); margin: 24px 0 10px; }
-        .legalBody p, .legalBody li { font-size: 15px; line-height: 1.85; color: var(--text-light); margin-bottom: 14px; overflow-wrap: break-word; }
-        .legalBody ul { padding-left: 20px; margin-bottom: 16px; }
-        .legalBody li { margin-bottom: 6px; }
-        .legalBody a { color: var(--teal-dark); text-decoration: underline; word-break: break-all; }
-      `}</style>
-
-      <div className="legalHero">
-        <a href="/" className="legalBack">← Zurück zur Startseite</a>
-        <h1>Datenschutzerklärung</h1>
-        <p>Informationen zum Schutz Ihrer Personendaten</p>
-      </div>
-
-      <div className="legalBody">
+    <LegalPage title="Datenschutzerklärung" intro="Informationen zum Schutz Ihrer Personendaten" path="/datenschutz">
         <h2>1. Allgemein</h2>
         <p>{SITE.name}, {SITE.address}, nimmt den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der schweizerischen Datenschutzgesetzgebung (DSG) sowie dieser Datenschutzerklärung.</p>
         <p>Diese Datenschutzerklärung klärt Sie über die Art, den Umfang und Zweck der Verarbeitung von personenbezogenen Daten innerhalb unserer Website auf.</p>
@@ -82,8 +53,7 @@ export default function Datenschutz() {
 
         <h2>10. Änderungen</h2>
         <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen.</p>
-        <p style={{ marginTop: 36, fontSize: 13, color: 'rgba(0,0,0,.35)' }}>Stand: Mai 2025</p>
-      </div>
-    </div>
+        <p>Stand: Mai 2025</p>
+    </LegalPage>
   );
 }

@@ -1,62 +1,25 @@
-/**
- * Dynamic Sitemap Generator – Hausarztpraxis Felsenau Wald ZH
- * Generates /sitemap.xml automatically with current lastmod.
- */
+import { SITE } from '@/data/siteData';
+import { SERVICES } from '@/data/services';
+import { TEAM, TEAM_UNCONFIRMED } from '@/data/team';
+import { ARTICLES } from '@/data/articles';
 
-import { SERVICES, TEAM } from '@/data/siteData';
-import { SERVICES_DETAILED } from '@/data/servicesDetailedData';
-
-const BASE_URL = 'https://praxis-felsenau.ch';
-
+/* No lastmod: we have no real change dates, and a build date would be wrong.
+   Only final addresses, no redirects. */
 export default function sitemap() {
-  const currentDate = new Date();
-
-  /* ── Static pages ── */
-  const staticPages = [
-    {
-      url: BASE_URL,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/verkehrsmedizin`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${BASE_URL}/impressum`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${BASE_URL}/datenschutz`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-  ];
-
-  /* ── Dynamic service pages (all available services) ── */
-  const allServiceSlugs = Array.from(
-    new Set([...SERVICES.map((s) => s.slug), ...Object.keys(SERVICES_DETAILED)])
-  );
-  const servicePages = allServiceSlugs.map((slug) => ({
-    url: `${BASE_URL}/leistungen/${slug}`,
-    lastModified: currentDate,
-    changeFrequency: 'weekly',
-    priority: 0.9,
-  }));
-
-  /* ── Dynamic doctor profile pages ── */
-  const doctorPages = TEAM.map((member) => ({
-    url: `${BASE_URL}/aerzte/${member.slug}`,
-    lastModified: currentDate,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
-
-  return [...staticPages, ...servicePages, ...doctorPages];
+  return [
+    '',
+    '/leistungen',
+    ...SERVICES.map((s) => s.href),
+    '/leistungen/prp-therapie',
+    '/leistungen/naturmedizin',
+    '/leistungen/urologie',
+    '/team',
+    ...[...TEAM, ...TEAM_UNCONFIRMED].map((d) => `/aerzte/${d.slug}`),
+    '/kontakt',
+    '/ratgeber',
+    ...ARTICLES.map((a) => `/ratgeber/${a.slug}`),
+    '/impressum',
+    '/datenschutz',
+    '/cookies',
+  ].map((path) => ({ url: `${SITE.url}${path}` }));
 }
