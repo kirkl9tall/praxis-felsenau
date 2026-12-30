@@ -27,9 +27,10 @@ const MOVED = [
   // Doctors
   ['/:base(team|doctor|aerzte)/:slug(saskia-rodriguez)', '/aerzte/dr-saskia-rodriguez'],
   ['/:base(team|doctor|aerzte)/:slug(awad-abuawad|dr-awad-abuawad)', '/aerzte/dipl-arzt-awad-abuawad'],
-  ['/:base(team|doctor|aerzte)/:slug(fedi-farah)', '/aerzte/dr-fedi-farah'],
+  // Fedi Farah no longer works here
+  ['/:base(team|doctor|aerzte)/:slug(fedi-farah|dr-fedi-farah)', '/team'],
   ['/:base(team|doctor|aerzte)/:slug(mariem)', '/aerzte/dr-mariem'],
-  ['/:base(team|doctor)/:slug(dr-saskia-rodriguez|dipl-arzt-awad-abuawad|dr-fedi-farah|dr-mariem)', '/aerzte/:slug'],
+  ['/:base(team|doctor)/:slug(dr-saskia-rodriguez|dipl-arzt-awad-abuawad|dr-mariem)', '/aerzte/:slug'],
   ['/team/:rest+', '/team'],
   ['/:base(doctor|hausaerzte-wald)/:rest*', '/team'],
   ['/aerzte', '/team'],

@@ -27,12 +27,11 @@ export const TEAM = [
   }
 ];
 
-/* Two names of the old site. Their full name, title and presence in Wald are not confirmed.
+/* A name of the old site. Full name and title are not confirmed.
    Until the practice answers: no title, no career, no languages, no Physician schema.
    Move an entry to TEAM as soon as it is confirmed. */
 export const TEAM_UNCONFIRMED = [
-  { slug: 'dr-fedi-farah', name: 'Fedi Farah', initials: 'FF', title: 'Fedi Farah | Praxis Felsenau, Wald ZH' },
-  { slug: 'dr-mariem', name: 'Mariem', initials: 'M', title: 'Mariem | Praxis Felsenau, Wald ZH' },
+  { slug: 'dr-mariem', name: 'Mariem', title: 'Mariem | Praxis Felsenau, Wald ZH' },
 ];
 
 /* Below the bio: what a patient wants to know before the first visit */
