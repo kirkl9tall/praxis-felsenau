@@ -28,10 +28,10 @@ export const TEAM = [
 ];
 
 /* A name of the old site. Full name and title are not confirmed.
-   Until the practice answers: no title, no career, no languages, no Physician schema.
+   Until the practice answers: no specialist title, no career, no languages, no Physician schema.
    Move an entry to TEAM as soon as it is confirmed. */
 export const TEAM_UNCONFIRMED = [
-  { slug: 'dr-mariem', name: 'Mariem', title: 'Mariem | Praxis Felsenau, Wald ZH' },
+  { slug: 'dr-mariem', name: 'Dr. Mariem', title: 'Dr. Mariem | Praxis Felsenau, Wald ZH' },
 ];
 
 /* Below the bio: what a patient wants to know before the first visit */

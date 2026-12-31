@@ -2,15 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { GROUP_TEAM } from '@/data/groupTeam';
 import { TEAM_UNCONFIRMED } from '@/data/team';
-
-/* For colleagues without a photo */
-function PersonIcon() {
-  return (
-    <span className="groupTeamIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="56" height="56" fill="currentColor"><circle cx="12" cy="8" r="4.2" /><path d="M3.8 21c0-4.6 3.6-7.6 8.2-7.6s8.2 3 8.2 7.6z" /></svg>
-    </span>
-  );
-}
+import DoctorIcon from '@/components/DoctorIcon';
 
 /* The doctors of the other Praxen Jerumed, below the doctors of this practice */
 export default function GroupTeam({ Heading = 'h2' }) {
@@ -45,7 +37,7 @@ export function LocalTeam({ Heading = 'h2' }) {
       <ul className="groupTeamList" role="list">
         {TEAM_UNCONFIRMED.map((d) => (
           <li key={d.slug}>
-            <PersonIcon />
+            <span className="groupTeamIcon"><DoctorIcon /></span>
             <p>
               <Link href={`/aerzte/${d.slug}`}>{d.name}</Link>
               <span><strong>Praxis Felsenau, Wald ZH</strong></span>
